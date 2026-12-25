@@ -111,18 +111,18 @@ Same pattern applies to `SearchIndexedAppend` with `[]Hit`.
 
 ## Performance
 
-All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs; run them with `go test -bench . -benchmem`.
+All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs, shown as v0.1.2 → v0.2.0; run them with `go test -bench . -benchmem`.
 
-| Scenario | v0.1.2 (ns/op) | v0.2.0 (ns/op) | Speedup | Memory (B/op) | Allocs/op |
-|---|---|---|---|---|---|
-| `Search` single call | 2312 | 897 | 2.6× | 960 | 4 |
-| `SearchAppend` with pre-allocated buffer | 2174 | 785 | 2.8× | 0 | 0 |
-| `Search` 10 calls, fresh alloc each | 5532 | 2224 | 2.5× | 1536 | 16 |
-| `SearchAppend`, buffer reused across 10 calls | 5118 | 1847 | 2.8× | 0 | 0 |
-| `SearchIndexed` single call | 1858 | 861 | 2.2× | 960 | 4 |
-| `SearchIndexedAppend` with pre-allocated buffer | 1649 | 789 | 2.1× | 0 | 0 |
-| `SearchIndexed` 10 calls, fresh alloc each | 4351 | 2064 | 2.1× | 1536 | 16 |
-| `SearchIndexedAppend`, buffer reused across 10 calls | 4097 | 1841 | 2.2× | 0 | 0 |
+| Scenario | Time (ns/op) | Speedup | Memory (B/op) | Allocs/op |
+|---|---|---|---|---|
+| `Search` single call | 2312 → 897 | 2.6× | 1920 → 960 | 29 → 4 |
+| `SearchAppend` with pre-allocated buffer | 2174 → 785 | 2.8× | 960 → 0 | 25 → 0 |
+| `Search` 10 calls, fresh alloc each | 5532 → 2224 | 2.5× | 3760 → 1536 | 77 → 16 |
+| `SearchAppend`, buffer reused across 10 calls | 5118 → 1847 | 2.8× | 2224 → 0 | 61 → 0 |
+| `SearchIndexed` single call | 1858 → 861 | 2.2× | 1728 → 960 | 5 → 4 |
+| `SearchIndexedAppend` with pre-allocated buffer | 1649 → 789 | 2.1× | 768 → 0 | 1 → 0 |
+| `SearchIndexed` 10 calls, fresh alloc each | 4351 → 2064 | 2.1× | 3344 → 1536 | 26 → 16 |
+| `SearchIndexedAppend`, buffer reused across 10 calls | 4097 → 1841 | 2.2× | 1808 → 0 | 10 → 0 |
 
 > Use `SearchAppend` / `SearchIndexedAppend` with a reused buffer for the best performance in loop scenarios.
 
