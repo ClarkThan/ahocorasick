@@ -13,6 +13,7 @@ Package `ahocorasick` provides a pure Go implementation of the [Aho-Corasick](ht
 - **Unicode support** — works with any UTF-8 text, including CJK characters
 - **No external dependencies** — pure Go standard library only
 - **Buffer-reuse API** — `SearchAppend` / `SearchIndexedAppend` for zero-allocation hot loops
+- **Compact automaton** — patterns are compiled into flat arrays, so large dictionaries stay small and cache-friendly
 
 ## Install
 
@@ -42,7 +43,7 @@ func main() {
 
     // SearchIndexed returns start positions and lengths
     fmt.Println(m.SearchIndexed("shers"))
-    // Output: [{0 3} {1 2} {3 4}]
+    // Output: [{0 3} {1 2} {1 4}]
 
     // Match checks whether any pattern exists
     fmt.Println(m.Match("shers"))  // true
@@ -58,7 +59,7 @@ func main() {
 m := ahocorasick.NewMatcher()        // create
 m.AddPattern("foo")                   // add patterns one by one
 m.AddPattern("bar")
-m.Build()                             // build trie and fail pointers
+m.Build()                             // compile the automaton
 
 m.BuildWithPatterns([]string{...})    // or add + build in one call
 
@@ -73,13 +74,21 @@ m.Match(text)
 |---|---|---|
 | `NewMatcher()` | `*Matcher` | Create a new matcher |
 | `AddPattern(pattern)` | — | Add a pattern; sets `ready = false` |
-| `Build()` | — | Build fail pointers after adding patterns |
+| `Build()` | — | Compile the automaton after adding patterns |
 | `BuildWithPatterns(patterns)` | — | Convenience: `AddPattern` + `Build` |
 | `Search(s)` | `[]string` | Return matched pattern strings |
 | `SearchIndexed(s)` | `[]Hit` | Return `Hit{Start, Len}` for each match |
 | `Match(s)` | `bool` | Return true if any pattern matches |
 | `SearchAppend(s, buf)` | `[]string` | Append matches to caller-owned buffer |
 | `SearchIndexedAppend(s, buf)` | `[]Hit` | Append hits to caller-owned buffer |
+
+### Notes
+
+- `Hit.Start` and `Hit.Len` count **characters (runes), not bytes**. For non-ASCII text, slice `[]rune(text)` rather than the string itself.
+- Searching before `Build()`, or after `AddPattern` without a new `Build()`, panics.
+- Once built, a `Matcher` can be searched from many goroutines at once. `AddPattern`, `Build` and `BuildWithPatterns` must not run concurrently with a search.
+- Copies of a `Matcher` share one set of patterns.
+- Every invalid UTF-8 byte is treated as U+FFFD, in patterns and in text.
 
 ### Buffer Reuse (Hot Loop Optimization)
 
@@ -102,18 +111,18 @@ Same pattern applies to `SearchIndexedAppend` with `[]Hit`.
 
 ## Performance
 
-All benchmarks on Apple M1 Pro with 10 patterns (~120 char text).
+All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs; run them with `go test -bench . -benchmem`.
 
-| Scenario | Time (ns/op) | Memory (B/op) | Allocs/op |
-|---|---|---|---|
-| `Search` single call | 3689 | 1968 | 31 |
-| `SearchAppend` with pre-allocated buffer | 3475 (−6%) | 960 (−51%) | 25 (−19%) |
-| `Search` 10 calls, fresh alloc each | 9354 | 4240 | 97 |
-| `SearchAppend`, buffer reused across 10 calls | 8401 (−10%) | 2224 (−48%) | 61 (−37%) |
-| `SearchIndexed` single call | 3077 | 1776 | 7 |
-| `SearchIndexedAppend` with pre-allocated buffer | 2527 (−18%) | 768 (−57%) | 1 (−86%) |
-| `SearchIndexed` 10 calls, fresh alloc each | 7646 | 3824 | 46 |
-| `SearchIndexedAppend`, buffer reused across 10 calls | 6658 (−13%) | 1808 (−53%) | 10 (−78%) |
+| Scenario | v0.1.2 (ns/op) | v0.2.0 (ns/op) | Speedup | Memory (B/op) | Allocs/op |
+|---|---|---|---|---|---|
+| `Search` single call | 2312 | 897 | 2.6× | 960 | 4 |
+| `SearchAppend` with pre-allocated buffer | 2174 | 785 | 2.8× | 0 | 0 |
+| `Search` 10 calls, fresh alloc each | 5532 | 2224 | 2.5× | 1536 | 16 |
+| `SearchAppend`, buffer reused across 10 calls | 5118 | 1847 | 2.8× | 0 | 0 |
+| `SearchIndexed` single call | 1858 | 861 | 2.2× | 960 | 4 |
+| `SearchIndexedAppend` with pre-allocated buffer | 1649 | 789 | 2.1× | 0 | 0 |
+| `SearchIndexed` 10 calls, fresh alloc each | 4351 | 2064 | 2.1× | 1536 | 16 |
+| `SearchIndexedAppend`, buffer reused across 10 calls | 4097 | 1841 | 2.2× | 0 | 0 |
 
 > Use `SearchAppend` / `SearchIndexedAppend` with a reused buffer for the best performance in loop scenarios.
 
