@@ -88,6 +88,9 @@ func (m *Matcher) SearchIndexed(s string) []Hit {
 // The caller can reuse buf across calls by resetting it to zero length while keeping its capacity:
 //
 //	buf := m.SearchAppend("some text", buf[:0])
+//
+// The returned strings share memory with all patterns of the matcher. To keep a few of them
+// after the matcher is gone, copy them with strings.Clone.
 func (m *Matcher) SearchAppend(s string, buf []string) []string {
 	m.check()
 	t := m.trie
@@ -101,7 +104,7 @@ func (m *Matcher) SearchAppend(s string, buf []string) []string {
 	return buf
 }
 
-// Search return the matched pattern strings
+// Search return the matched pattern strings. See SearchAppend about keeping them.
 func (m *Matcher) Search(s string) []string {
 	return m.SearchAppend(s, nil)
 }
