@@ -82,9 +82,13 @@ func (m *Matcher) SearchIndexedAppend(s string, buf []Hit) []Hit {
 	end := 0
 	for _, c := range s {
 		end++
-		state = t.step(state, c)
-		for n := t.nodes[state].hit; n != 0; n = t.nodes[t.nodes[n].fail].hit {
-			runes := t.outputs[t.nodes[n].pat-1].runes
+		if state == 0 {
+			state = t.rootChild(c)
+		} else {
+			state = t.step(state, c)
+		}
+		for n := t.nodes[state].hit; n != 0; n = t.outputs[n-1].next {
+			runes := int(t.outputs[n-1].runes)
 			buf = append(buf, Hit{Start: end - runes, Len: runes})
 		}
 	}
@@ -108,9 +112,13 @@ func (m *Matcher) SearchAppend(s string, buf []string) []string {
 	t := m.trie
 	var state uint32
 	for _, c := range s {
-		state = t.step(state, c)
-		for n := t.nodes[state].hit; n != 0; n = t.nodes[t.nodes[n].fail].hit {
-			buf = append(buf, t.outputs[t.nodes[n].pat-1].text)
+		if state == 0 {
+			state = t.rootChild(c)
+		} else {
+			state = t.step(state, c)
+		}
+		for n := t.nodes[state].hit; n != 0; n = t.outputs[n-1].next {
+			buf = append(buf, t.outputs[n-1].text)
 		}
 	}
 	return buf
@@ -131,15 +139,19 @@ func (m *Matcher) Walk(s string, fn func(Match) bool) {
 	t := *m.trie // a copy, so that fn can add patterns and rebuild
 	var state uint32
 	for i, c := range s {
-		state = t.step(state, c)
+		if state == 0 {
+			state = t.rootChild(c)
+		} else {
+			state = t.step(state, c)
+		}
 		n := t.nodes[state].hit
 		if n == 0 {
 			continue
 		}
 		_, width := utf8.DecodeRuneInString(s[i:])
 		end := i + width
-		for ; n != 0; n = t.nodes[t.nodes[n].fail].hit {
-			out := t.outputs[t.nodes[n].pat-1]
+		for ; n != 0; n = t.outputs[n-1].next {
+			out := t.outputs[n-1]
 			if !fn(Match{Pattern: out.text, Start: matchStart(s[:end], out), End: end}) {
 				return
 			}
@@ -154,7 +166,7 @@ func matchStart(s string, out output) int {
 	}
 	// An invalid byte matched U+FFFD, which is longer. Count characters instead.
 	start := len(s)
-	for i := 0; i < out.runes; i++ {
+	for i := uint32(0); i < out.runes; i++ {
 		_, width := utf8.DecodeLastRuneInString(s[:start])
 		start -= width
 	}
@@ -167,7 +179,11 @@ func (m *Matcher) Match(s string) bool {
 	t := m.trie
 	var state uint32
 	for _, c := range s {
-		state = t.step(state, c)
+		if state == 0 {
+			state = t.rootChild(c)
+		} else {
+			state = t.step(state, c)
+		}
 		if t.nodes[state].hit != 0 {
 			return true
 		}

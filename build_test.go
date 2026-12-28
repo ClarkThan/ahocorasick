@@ -47,6 +47,15 @@ func TestNodeCount(t *testing.T) {
 	}
 }
 
+// "she" is on the path to "shell" and ends with "he", but is not a pattern itself yet.
+func TestAddPrefixThatEndsWithPattern(t *testing.T) {
+	m := built("shell", "he")
+	assertSearch(t, m, "she", "he")
+	m.AddPattern("she")
+	m.Build()
+	assertSearch(t, m, "she", "she", "he")
+}
+
 // Building in several steps must give the same automaton as building once.
 func TestIncrementalBuildEqualsFullBuild(t *testing.T) {
 	rng := rand.New(rand.NewSource(1))
