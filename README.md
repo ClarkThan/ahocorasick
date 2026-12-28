@@ -1,19 +1,54 @@
-# Aho-Corasick
+# Aho-Corasick for Go
+
+**High-performance multi-pattern string matching for Chinese, English and mixed text. Compact, zero dependencies, zero-allocation search.**
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/ClarkThan/ahocorasick.svg)](https://pkg.go.dev/github.com/ClarkThan/ahocorasick)
 [![Go Report Card](https://goreportcard.com/badge/github.com/ClarkThan/ahocorasick)](https://goreportcard.com/report/github.com/ClarkThan/ahocorasick)
 
-Package `ahocorasick` provides a pure Go implementation of the [Aho-Corasick](https://en.wikipedia.org/wiki/Aho%E2%80%93Corasick_algorithm) multiple pattern string matching algorithm.
+Find every occurrence of thousands of keywords in a single pass over the text, using the [Aho-Corasick](https://en.wikipedia.org/wiki/Aho%E2%80%93Corasick_algorithm) algorithm. Build once, search many times, from as many goroutines as you like.
 
-**Efficiently find all occurrences of many patterns in a text in O(n + m + z) time** — where n is the text length, m is the total pattern length, and z is the number of matches. Build once, search many times.
+## Why this library
 
-## Features
+- **Built for Chinese, English and mixed text**: no tokenizer or separators needed, patterns such as `卡拉OK` just work, and positions count characters
+- **Fastest to build** of the 10 Go implementations we measured, on all five datasets: 50,000 words in 19 ms
+- **Compact**: 7.4 MB for 50,000 words, compiled into flat, cache-friendly arrays
+- **Zero-allocation search**: `Match` never allocates, and `SearchAppend` / `SearchIndexedAppend` reuse your buffer
+- **Well tested**: 100% statement coverage, checked against a brute-force search on random input
+- **Pure Go**, standard library only, MIT licensed
 
-- **Multiple pattern search** — find all dictionary words in a text in a single pass
-- **Unicode support** — works with any UTF-8 text, including CJK characters
-- **No external dependencies** — pure Go standard library only
-- **Buffer-reuse API** — `SearchAppend` / `SearchIndexedAppend` for zero-allocation hot loops
-- **Compact automaton** — patterns are compiled into flat arrays, so large dictionaries stay small and cache-friendly
+**Good for**: sensitive-word filtering and content moderation, keyword extraction and tagging, log scanning, dictionary lookup.
+
+## How it compares
+
+| | This library | [coregx](https://github.com/coregx/ahocorasick) | [china-tjj](https://github.com/china-tjj/ahocorasick) | [RRethy](https://github.com/RRethy/ahocorasick) |
+|---|---|---|---|---|
+| Build, 50,000 words | **18.6 ms** | 147 ms | 34.7 ms | 35.9 ms |
+| Memory held, 50,000 words | 7.4 MB | 40.8 MB | **3.8 MB** | 15.2 MB |
+| Find all, Chinese text | **190 µs** | 213 µs | 922 µs | 360 µs |
+| Find all, mixed Chinese and English | 241 µs | **143 µs** | 852 µs | 255 µs |
+| Find all, 50,000 English words | 11 ms | **4.8 ms** | 16.2 ms | 5.2 ms |
+| Any match? Chinese text, none found | **185 µs** | 1.74 ms | 906 µs | no such method |
+| Any match? Mixed text, none found | **212 µs** | 5.7 ms | 820 µs | no such method |
+| Find all without allocating | **yes** | no | no | no |
+| Match positions | characters | bytes | bytes | bytes |
+| Minimum Go version | 1.19 | 1.25 | 1.21 | 1.19 |
+
+Apple M3, Go 1.26, medians of 7 runs; Chinese and mixed texts are 200 lines of about 200 characters. Differences under 20% are within noise.
+
+**When to pick something else**: coregx if you mostly list all matches in English or mixed text and rarely rebuild; china-tjj if memory matters most.
+
+### Coming from another library?
+
+| From | What you gain | What you give up |
+|---|---|---|
+| [cloudflare](https://github.com/cloudflare/ahocorasick) | Every occurrence and its position, not just which words occur; 50,000 words take 7.4 MB instead of 1.77 GB | Pattern numbers, some speed on small English dictionaries and mixed text |
+| [anknown](https://github.com/anknown/ahocorasick) | Takes `string` directly instead of `[]rune`; about 2× faster search overall, 4× faster build at 50,000 words | Exact-match lookup |
+| [petar-dambovaliev](https://github.com/petar-dambovaliev/aho-corasick) | 2–3× faster search overall and at least 5× faster build at 50,000 words | Replacement, case-insensitive, whole-word and non-overlapping matching |
+| [BobuSumisu](https://github.com/BobuSumisu/aho-corasick) | 50,000 words build in 19 ms instead of 3.7 s, and take 7.4 MB instead of 299 MB | Pattern numbers, saving to a file, some speed on small dictionaries and mixed text |
+| [gansidui](https://github.com/gansidui/ahocorasick) | Start positions, a yes/no check, buffer reuse, 2–4× faster search | Pattern numbers |
+| [iohub](https://github.com/iohub/ahocorasick) | MIT instead of GPL-2.0, installs with a plain `go get` | Values attached to patterns, some speed on large English dictionaries |
+
+All of these report byte offsets except anknown (characters) and cloudflare (none); this library counts characters. Search speeds are overall figures across five datasets. All 10 libraries, the method, the correctness tests and the raw data are in [benchmarks](benchmarks/README.md) (in Chinese).
 
 ## Install
 
@@ -21,7 +56,7 @@ Package `ahocorasick` provides a pure Go implementation of the [Aho-Corasick](ht
 go get github.com/ClarkThan/ahocorasick
 ```
 
-**Go version**: 1.18+
+**Go version**: 1.19+
 
 ## Quick Start
 
@@ -48,6 +83,12 @@ func main() {
     // Match checks whether any pattern exists
     fmt.Println(m.Match("shers"))  // true
     fmt.Println(m.Match("foo"))    // false
+
+    // Chinese, English and mixed patterns work together
+    m = ahocorasick.NewMatcher()
+    m.BuildWithPatterns([]string{"卡拉OK", "OK", "优惠", "iPhone"})
+    fmt.Println(m.Search("周末卡拉OK，iPhone限时优惠"))
+    // Output: [卡拉OK OK iPhone 优惠]
 }
 ```
 
@@ -109,7 +150,7 @@ for _, t := range texts {
 
 Same pattern applies to `SearchIndexedAppend` with `[]Hit`.
 
-## Performance
+## Performance since v0.1.2
 
 All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs, shown as v0.1.2 → v0.2.0; run them with `go test -bench . -benchmem`.
 

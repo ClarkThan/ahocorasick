@@ -1,0 +1,5822 @@
+{
+ "small/ClarkThan/build": {
+  "ns": {
+   "median": 1094.0,
+   "min": 1085.0,
+   "max": 1257.0
+  },
+  "bytes": {
+   "median": 2784,
+   "min": 2784,
+   "max": 2784
+  },
+  "allocs": {
+   "median": 18,
+   "min": 18,
+   "max": 18
+  }
+ },
+ "small/ClarkThan/findall": {
+  "ns": {
+   "median": 820.3,
+   "min": 796.5,
+   "max": 850.4
+  },
+  "bytes": {
+   "median": 960,
+   "min": 960,
+   "max": 960
+  },
+  "allocs": {
+   "median": 4,
+   "min": 4,
+   "max": 4
+  }
+ },
+ "small/ClarkThan/reuse": {
+  "ns": {
+   "median": 728.9,
+   "min": 699.6,
+   "max": 769.2
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/ClarkThan/ismatch": {
+  "ns": {
+   "median": 11.9,
+   "min": 11.37,
+   "max": 36.2
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/ClarkThan/findall_miss": {
+  "ns": {
+   "median": 671.4,
+   "min": 645.3,
+   "max": 1850.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/ClarkThan/ismatch_miss": {
+  "ns": {
+   "median": 567.8,
+   "min": 545.7,
+   "max": 670.5
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/ClarkThan/footprint": {
+  "live": {
+   "median": -832,
+   "min": -848,
+   "max": 4584
+  },
+  "peak": {
+   "median": 6062080,
+   "min": 5947392,
+   "max": 6193152
+  }
+ },
+ "zh/ClarkThan/build": {
+  "ns": {
+   "median": 21873.0,
+   "min": 20912.0,
+   "max": 23959.0
+  },
+  "bytes": {
+   "median": 78312,
+   "min": 78312,
+   "max": 78312
+  },
+  "allocs": {
+   "median": 28,
+   "min": 28,
+   "max": 28
+  }
+ },
+ "zh/ClarkThan/findall": {
+  "ns": {
+   "median": 190102.0,
+   "min": 186884.0,
+   "max": 195696.0
+  },
+  "bytes": {
+   "median": 24800,
+   "min": 24800,
+   "max": 24801
+  },
+  "allocs": {
+   "median": 294,
+   "min": 294,
+   "max": 294
+  }
+ },
+ "zh/ClarkThan/reuse": {
+  "ns": {
+   "median": 181236.0,
+   "min": 177540.0,
+   "max": 187682.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/ClarkThan/ismatch": {
+  "ns": {
+   "median": 42735.0,
+   "min": 40812.0,
+   "max": 43748.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/ClarkThan/findall_miss": {
+  "ns": {
+   "median": 197110.0,
+   "min": 191848.0,
+   "max": 203741.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/ClarkThan/ismatch_miss": {
+  "ns": {
+   "median": 184839.0,
+   "min": 175539.0,
+   "max": 189369.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/ClarkThan/footprint": {
+  "live": {
+   "median": 32112,
+   "min": 32112,
+   "max": 37560
+  },
+  "peak": {
+   "median": 6258688,
+   "min": 6111232,
+   "max": 6553600
+  }
+ },
+ "large/ClarkThan/build": {
+  "ns": {
+   "median": 18598139.0,
+   "min": 18228333.0,
+   "max": 27325014.0
+  },
+  "bytes": {
+   "median": 15240349,
+   "min": 15240312,
+   "max": 15240360
+  },
+  "allocs": {
+   "median": 38,
+   "min": 38,
+   "max": 39
+  }
+ },
+ "large/ClarkThan/findall": {
+  "ns": {
+   "median": 10963208.0,
+   "min": 10254492.0,
+   "max": 29132792.0
+  },
+  "bytes": {
+   "median": 509776,
+   "min": 509776,
+   "max": 509776
+  },
+  "allocs": {
+   "median": 4421,
+   "min": 4421,
+   "max": 4421
+  }
+ },
+ "large/ClarkThan/reuse": {
+  "ns": {
+   "median": 10976817.0,
+   "min": 10213225.0,
+   "max": 14148114.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/ClarkThan/ismatch": {
+  "ns": {
+   "median": 1289342.0,
+   "min": 1246083.0,
+   "max": 2328765.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/ClarkThan/findall_miss": {
+  "ns": {
+   "median": 10946508.0,
+   "min": 10500042.0,
+   "max": 19368889.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/ClarkThan/ismatch_miss": {
+  "ns": {
+   "median": 10897800.0,
+   "min": 10548025.0,
+   "max": 13034135.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/ClarkThan/footprint": {
+  "live": {
+   "median": 7425352,
+   "min": 7425352,
+   "max": 7425352
+  },
+  "peak": {
+   "median": 21282816,
+   "min": 20791296,
+   "max": 21954560
+  }
+ },
+ "wide/ClarkThan/build": {
+  "ns": {
+   "median": 517654.0,
+   "min": 511252.0,
+   "max": 608836.0
+  },
+  "bytes": {
+   "median": 1438570,
+   "min": 1438569,
+   "max": 1438570
+  },
+  "allocs": {
+   "median": 32,
+   "min": 32,
+   "max": 32
+  }
+ },
+ "wide/ClarkThan/findall": {
+  "ns": {
+   "median": 419534.0,
+   "min": 410829.0,
+   "max": 448060.0
+  },
+  "bytes": {
+   "median": 398849,
+   "min": 398848,
+   "max": 398852
+  },
+  "allocs": {
+   "median": 1001,
+   "min": 1001,
+   "max": 1001
+  }
+ },
+ "wide/ClarkThan/reuse": {
+  "ns": {
+   "median": 385814.0,
+   "min": 370671.0,
+   "max": 401500.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/ClarkThan/ismatch": {
+  "ns": {
+   "median": 6277.0,
+   "min": 5926.0,
+   "max": 8021.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/ClarkThan/findall_miss": {
+  "ns": {
+   "median": 242341.0,
+   "min": 229713.0,
+   "max": 251061.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/ClarkThan/ismatch_miss": {
+  "ns": {
+   "median": 223808.0,
+   "min": 213970.0,
+   "max": 228930.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/ClarkThan/footprint": {
+  "live": {
+   "median": 647024,
+   "min": 647024,
+   "max": 652344
+  },
+  "peak": {
+   "median": 7995392,
+   "min": 7913472,
+   "max": 8126464
+  }
+ },
+ "small/cloudflare/build": {
+  "ns": {
+   "median": 34904.0,
+   "min": 34392.0,
+   "max": 42827.0
+  },
+  "bytes": {
+   "median": 183200,
+   "min": 183200,
+   "max": 183200
+  },
+  "allocs": {
+   "median": 100,
+   "min": 100,
+   "max": 100
+  }
+ },
+ "small/cloudflare/findall": {
+  "ns": {
+   "median": 327.3,
+   "min": 313.7,
+   "max": 359.8
+  },
+  "bytes": {
+   "median": 192,
+   "min": 192,
+   "max": 192
+  },
+  "allocs": {
+   "median": 2,
+   "min": 2,
+   "max": 2
+  }
+ },
+ "small/cloudflare/ismatch": {
+  "ns": {
+   "median": 5.067,
+   "min": 5.017,
+   "max": 5.409
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/cloudflare/findall_miss": {
+  "ns": {
+   "median": 226.9,
+   "min": 219.2,
+   "max": 237.5
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/cloudflare/ismatch_miss": {
+  "ns": {
+   "median": 206.1,
+   "min": 200.2,
+   "max": 230.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/cloudflare/footprint": {
+  "live": {
+   "median": 177952,
+   "min": 177952,
+   "max": 183496
+  },
+  "peak": {
+   "median": 6340608,
+   "min": 6193152,
+   "max": 6422528
+  }
+ },
+ "zh/cloudflare/build": {
+  "ns": {
+   "median": 1030890.0,
+   "min": 926026.0,
+   "max": 1230408.0
+  },
+  "bytes": {
+   "median": 7471134,
+   "min": 7471129,
+   "max": 7471136
+  },
+  "allocs": {
+   "median": 2966,
+   "min": 2966,
+   "max": 2966
+  }
+ },
+ "zh/cloudflare/findall": {
+  "ns": {
+   "median": 262913.0,
+   "min": 257128.0,
+   "max": 271050.0
+  },
+  "bytes": {
+   "median": 9256,
+   "min": 9256,
+   "max": 9256
+  },
+  "allocs": {
+   "median": 215,
+   "min": 215,
+   "max": 215
+  }
+ },
+ "zh/cloudflare/ismatch": {
+  "ns": {
+   "median": 57375.0,
+   "min": 55305.0,
+   "max": 61784.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/cloudflare/findall_miss": {
+  "ns": {
+   "median": 265811.0,
+   "min": 258580.0,
+   "max": 286280.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/cloudflare/ismatch_miss": {
+  "ns": {
+   "median": 272410.0,
+   "min": 264090.0,
+   "max": 280612.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/cloudflare/footprint": {
+  "live": {
+   "median": 7411064,
+   "min": 7405744,
+   "max": 7416384
+  },
+  "peak": {
+   "median": 14286848,
+   "min": 14057472,
+   "max": 14614528
+  }
+ },
+ "large/cloudflare/build": {
+  "ns": {
+   "median": 860568084.0,
+   "min": 780160000.0,
+   "max": 1081764416.0
+  },
+  "bytes": {
+   "median": 1792995984,
+   "min": 1792995968,
+   "max": 1792995984
+  },
+  "allocs": {
+   "median": 702803,
+   "min": 702803,
+   "max": 702803
+  }
+ },
+ "large/cloudflare/findall": {
+  "ns": {
+   "median": 31759708.0,
+   "min": 25658146.0,
+   "max": 38642875.0
+  },
+  "bytes": {
+   "median": 195272,
+   "min": 195272,
+   "max": 195272
+  },
+  "allocs": {
+   "median": 2569,
+   "min": 2569,
+   "max": 2569
+  }
+ },
+ "large/cloudflare/ismatch": {
+  "ns": {
+   "median": 1557402.0,
+   "min": 1443194.0,
+   "max": 6838792.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/cloudflare/findall_miss": {
+  "ns": {
+   "median": 29636708.0,
+   "min": 25340708.0,
+   "max": 152765584.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/cloudflare/ismatch_miss": {
+  "ns": {
+   "median": 37283604.0,
+   "min": 27725875.0,
+   "max": 59121750.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/cloudflare/footprint": {
+  "live": {
+   "median": 1771824456,
+   "min": 1771824456,
+   "max": 1771824584
+  },
+  "peak": {
+   "median": 1799962624,
+   "min": 1799766016,
+   "max": 1800175616
+  }
+ },
+ "wide/cloudflare/build": {
+  "ns": {
+   "median": 9242188.0,
+   "min": 8802472.0,
+   "max": 41201354.0
+  },
+  "bytes": {
+   "median": 251800466,
+   "min": 251800464,
+   "max": 251801350
+  },
+  "allocs": {
+   "median": 40667,
+   "min": 40667,
+   "max": 40668
+  }
+ },
+ "wide/cloudflare/findall": {
+  "ns": {
+   "median": 512930.0,
+   "min": 487322.0,
+   "max": 532790.0
+  },
+  "bytes": {
+   "median": 193024,
+   "min": 193024,
+   "max": 193024
+  },
+  "allocs": {
+   "median": 801,
+   "min": 801,
+   "max": 801
+  }
+ },
+ "wide/cloudflare/ismatch": {
+  "ns": {
+   "median": 5918.0,
+   "min": 5451.0,
+   "max": 6023.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/cloudflare/findall_miss": {
+  "ns": {
+   "median": 301814.0,
+   "min": 283615.0,
+   "max": 337730.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/cloudflare/ismatch_miss": {
+  "ns": {
+   "median": 377517.0,
+   "min": 362391.0,
+   "max": 423507.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/cloudflare/footprint": {
+  "live": {
+   "median": 250261352,
+   "min": 250261352,
+   "max": 250266672
+  },
+  "peak": {
+   "median": 259473408,
+   "min": 259309568,
+   "max": 259637248
+  }
+ },
+ "small/petar-nfa/build": {
+  "ns": {
+   "median": 9703.0,
+   "min": 9368.0,
+   "max": 10373.0
+  },
+  "bytes": {
+   "median": 33032,
+   "min": 33032,
+   "max": 33032
+  },
+  "allocs": {
+   "median": 147,
+   "min": 147,
+   "max": 147
+  }
+ },
+ "small/petar-nfa/findall": {
+  "ns": {
+   "median": 2139.0,
+   "min": 2127.0,
+   "max": 2243.0
+  },
+  "bytes": {
+   "median": 2192,
+   "min": 2192,
+   "max": 2192
+  },
+  "allocs": {
+   "median": 31,
+   "min": 31,
+   "max": 31
+  }
+ },
+ "small/petar-nfa/reuse": {
+  "ns": {
+   "median": 1980.0,
+   "min": 1919.0,
+   "max": 2163.0
+  },
+  "bytes": {
+   "median": 704,
+   "min": 704,
+   "max": 704
+  },
+  "allocs": {
+   "median": 26,
+   "min": 26,
+   "max": 26
+  }
+ },
+ "small/petar-nfa/ismatch": {
+  "ns": {
+   "median": 76.51,
+   "min": 73.13,
+   "max": 79.88
+  },
+  "bytes": {
+   "median": 144,
+   "min": 144,
+   "max": 144
+  },
+  "allocs": {
+   "median": 4,
+   "min": 4,
+   "max": 4
+  }
+ },
+ "small/petar-nfa/findall_miss": {
+  "ns": {
+   "median": 1559.0,
+   "min": 1494.0,
+   "max": 1645.0
+  },
+  "bytes": {
+   "median": 128,
+   "min": 128,
+   "max": 128
+  },
+  "allocs": {
+   "median": 2,
+   "min": 2,
+   "max": 2
+  }
+ },
+ "small/petar-nfa/ismatch_miss": {
+  "ns": {
+   "median": 1548.0,
+   "min": 1473.0,
+   "max": 1563.0
+  },
+  "bytes": {
+   "median": 120,
+   "min": 120,
+   "max": 120
+  },
+  "allocs": {
+   "median": 3,
+   "min": 3,
+   "max": 3
+  }
+ },
+ "small/petar-nfa/footprint": {
+  "live": {
+   "median": 23024,
+   "min": 23024,
+   "max": 28360
+  },
+  "peak": {
+   "median": 6455296,
+   "min": 6242304,
+   "max": 6651904
+  }
+ },
+ "zh/petar-nfa/build": {
+  "ns": {
+   "median": 155950.0,
+   "min": 150453.0,
+   "max": 161870.0
+  },
+  "bytes": {
+   "median": 406147,
+   "min": 406146,
+   "max": 406148
+  },
+  "allocs": {
+   "median": 4100,
+   "min": 4100,
+   "max": 4100
+  }
+ },
+ "zh/petar-nfa/findall": {
+  "ns": {
+   "median": 1120283.0,
+   "min": 1108230.0,
+   "max": 1172079.0
+  },
+  "bytes": {
+   "median": 91360,
+   "min": 91360,
+   "max": 91362
+  },
+  "allocs": {
+   "median": 1722,
+   "min": 1722,
+   "max": 1722
+  }
+ },
+ "zh/petar-nfa/reuse": {
+  "ns": {
+   "median": 1097930.0,
+   "min": 1074655.0,
+   "max": 1103663.0
+  },
+  "bytes": {
+   "median": 46720,
+   "min": 46720,
+   "max": 46720
+  },
+  "allocs": {
+   "median": 1280,
+   "min": 1280,
+   "max": 1280
+  }
+ },
+ "zh/petar-nfa/ismatch": {
+  "ns": {
+   "median": 291502.0,
+   "min": 279693.0,
+   "max": 295497.0
+  },
+  "bytes": {
+   "median": 28704,
+   "min": 28704,
+   "max": 28704
+  },
+  "allocs": {
+   "median": 796,
+   "min": 796,
+   "max": 796
+  }
+ },
+ "zh/petar-nfa/findall_miss": {
+  "ns": {
+   "median": 1089789.0,
+   "min": 1040274.0,
+   "max": 1094600.0
+  },
+  "bytes": {
+   "median": 25600,
+   "min": 25600,
+   "max": 25600
+  },
+  "allocs": {
+   "median": 400,
+   "min": 400,
+   "max": 400
+  }
+ },
+ "zh/petar-nfa/ismatch_miss": {
+  "ns": {
+   "median": 1084264.0,
+   "min": 1068021.0,
+   "max": 1094929.0
+  },
+  "bytes": {
+   "median": 24000,
+   "min": 24000,
+   "max": 24000
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "zh/petar-nfa/footprint": {
+  "live": {
+   "median": 160024,
+   "min": 160024,
+   "max": 160024
+  },
+  "peak": {
+   "median": 6799360,
+   "min": 6651904,
+   "max": 6979584
+  }
+ },
+ "large/petar-nfa/build": {
+  "ns": {
+   "median": 109125625.0,
+   "min": 106672875.0,
+   "max": 118637750.0
+  },
+  "bytes": {
+   "median": 130491280,
+   "min": 130491280,
+   "max": 130496600
+  },
+  "allocs": {
+   "median": 949739,
+   "min": 949739,
+   "max": 949745
+  }
+ },
+ "large/petar-nfa/findall": {
+  "ns": {
+   "median": 19649903.0,
+   "min": 19066403.0,
+   "max": 29569771.0
+  },
+  "bytes": {
+   "median": 1471768,
+   "min": 1471768,
+   "max": 1471768
+  },
+  "allocs": {
+   "median": 25222,
+   "min": 25222,
+   "max": 25222
+  }
+ },
+ "large/petar-nfa/reuse": {
+  "ns": {
+   "median": 19756472.0,
+   "min": 17865278.0,
+   "max": 23410403.0
+  },
+  "bytes": {
+   "median": 611368,
+   "min": 611368,
+   "max": 611368
+  },
+  "allocs": {
+   "median": 18807,
+   "min": 18807,
+   "max": 18807
+  }
+ },
+ "large/petar-nfa/ismatch": {
+  "ns": {
+   "median": 2343053.0,
+   "min": 2244076.0,
+   "max": 3338289.0
+  },
+  "bytes": {
+   "median": 288000,
+   "min": 288000,
+   "max": 288000
+  },
+  "allocs": {
+   "median": 8000,
+   "min": 8000,
+   "max": 8000
+  }
+ },
+ "large/petar-nfa/findall_miss": {
+  "ns": {
+   "median": 19092778.0,
+   "min": 17262000.0,
+   "max": 21251278.0
+  },
+  "bytes": {
+   "median": 256000,
+   "min": 256000,
+   "max": 256000
+  },
+  "allocs": {
+   "median": 4000,
+   "min": 4000,
+   "max": 4000
+  }
+ },
+ "large/petar-nfa/ismatch_miss": {
+  "ns": {
+   "median": 19488736.0,
+   "min": 17356583.0,
+   "max": 30569104.0
+  },
+  "bytes": {
+   "median": 240000,
+   "min": 240000,
+   "max": 240005
+  },
+  "allocs": {
+   "median": 6000,
+   "min": 6000,
+   "max": 6000
+  }
+ },
+ "large/petar-nfa/footprint": {
+  "live": {
+   "median": 29132960,
+   "min": 29132944,
+   "max": 29138392
+  },
+  "peak": {
+   "median": 89030656,
+   "min": 76103680,
+   "max": 89587712
+  }
+ },
+ "wide/petar-nfa/build": {
+  "ns": {
+   "median": 2011072.0,
+   "min": 1856837.0,
+   "max": 2258203.0
+  },
+  "bytes": {
+   "median": 4837166,
+   "min": 4837152,
+   "max": 4837173
+  },
+  "allocs": {
+   "median": 42697,
+   "min": 42697,
+   "max": 42697
+  }
+ },
+ "wide/petar-nfa/findall": {
+  "ns": {
+   "median": 2188133.0,
+   "min": 1999823.0,
+   "max": 2905298.0
+  },
+  "bytes": {
+   "median": 870400,
+   "min": 870400,
+   "max": 870408
+  },
+  "allocs": {
+   "median": 11473,
+   "min": 11473,
+   "max": 11473
+  }
+ },
+ "wide/petar-nfa/reuse": {
+  "ns": {
+   "median": 2074532.0,
+   "min": 1978033.0,
+   "max": 4146311.0
+  },
+  "bytes": {
+   "median": 262528,
+   "min": 262528,
+   "max": 262528
+  },
+  "allocs": {
+   "median": 10272,
+   "min": 10272,
+   "max": 10272
+  }
+ },
+ "wide/petar-nfa/ismatch": {
+  "ns": {
+   "median": 49776.0,
+   "min": 46296.0,
+   "max": 159238.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 800,
+   "min": 800,
+   "max": 800
+  }
+ },
+ "wide/petar-nfa/findall_miss": {
+  "ns": {
+   "median": 1648721.0,
+   "min": 1642497.0,
+   "max": 1771338.0
+  },
+  "bytes": {
+   "median": 25600,
+   "min": 25600,
+   "max": 25600
+  },
+  "allocs": {
+   "median": 400,
+   "min": 400,
+   "max": 400
+  }
+ },
+ "wide/petar-nfa/ismatch_miss": {
+  "ns": {
+   "median": 1639950.0,
+   "min": 1597711.0,
+   "max": 1748458.0
+  },
+  "bytes": {
+   "median": 24000,
+   "min": 24000,
+   "max": 24000
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "wide/petar-nfa/footprint": {
+  "live": {
+   "median": 1254936,
+   "min": 1249632,
+   "max": 1255064
+  },
+  "peak": {
+   "median": 11206656,
+   "min": 10928128,
+   "max": 11288576
+  }
+ },
+ "small/petar-dfa/build": {
+  "ns": {
+   "median": 118519.0,
+   "min": 117832.0,
+   "max": 119918.0
+  },
+  "bytes": {
+   "median": 166840,
+   "min": 166840,
+   "max": 166841
+  },
+  "allocs": {
+   "median": 10925,
+   "min": 10925,
+   "max": 10925
+  }
+ },
+ "small/petar-dfa/findall": {
+  "ns": {
+   "median": 2136.0,
+   "min": 2036.0,
+   "max": 2313.0
+  },
+  "bytes": {
+   "median": 2544,
+   "min": 2544,
+   "max": 2544
+  },
+  "allocs": {
+   "median": 75,
+   "min": 75,
+   "max": 75
+  }
+ },
+ "small/petar-dfa/reuse": {
+  "ns": {
+   "median": 1907.0,
+   "min": 1859.0,
+   "max": 1926.0
+  },
+  "bytes": {
+   "median": 1056,
+   "min": 1056,
+   "max": 1056
+  },
+  "allocs": {
+   "median": 70,
+   "min": 70,
+   "max": 70
+  }
+ },
+ "small/petar-dfa/ismatch": {
+  "ns": {
+   "median": 115.0,
+   "min": 104.8,
+   "max": 120.4
+  },
+  "bytes": {
+   "median": 168,
+   "min": 168,
+   "max": 168
+  },
+  "allocs": {
+   "median": 7,
+   "min": 7,
+   "max": 7
+  }
+ },
+ "small/petar-dfa/findall_miss": {
+  "ns": {
+   "median": 632.7,
+   "min": 607.8,
+   "max": 726.6
+  },
+  "bytes": {
+   "median": 144,
+   "min": 144,
+   "max": 144
+  },
+  "allocs": {
+   "median": 4,
+   "min": 4,
+   "max": 4
+  }
+ },
+ "small/petar-dfa/ismatch_miss": {
+  "ns": {
+   "median": 634.8,
+   "min": 613.6,
+   "max": 680.8
+  },
+  "bytes": {
+   "median": 144,
+   "min": 144,
+   "max": 144
+  },
+  "allocs": {
+   "median": 6,
+   "min": 6,
+   "max": 6
+  }
+ },
+ "small/petar-dfa/footprint": {
+  "live": {
+   "median": 5928,
+   "min": 5928,
+   "max": 11248
+  },
+  "peak": {
+   "median": 6504448,
+   "min": 6258688,
+   "max": 6717440
+  }
+ },
+ "zh/petar-dfa/build": {
+  "ns": {
+   "median": 5528712.0,
+   "min": 5232438.0,
+   "max": 6681182.0
+  },
+  "bytes": {
+   "median": 6650289,
+   "min": 6650272,
+   "max": 6650307
+  },
+  "allocs": {
+   "median": 442855,
+   "min": 442855,
+   "max": 442855
+  }
+ },
+ "zh/petar-dfa/findall": {
+  "ns": {
+   "median": 445182.0,
+   "min": 425252.0,
+   "max": 556178.0
+  },
+  "bytes": {
+   "median": 108256,
+   "min": 108256,
+   "max": 108256
+  },
+  "allocs": {
+   "median": 3834,
+   "min": 3834,
+   "max": 3834
+  }
+ },
+ "zh/petar-dfa/reuse": {
+  "ns": {
+   "median": 429943.0,
+   "min": 421374.0,
+   "max": 522762.0
+  },
+  "bytes": {
+   "median": 63616,
+   "min": 63616,
+   "max": 63616
+  },
+  "allocs": {
+   "median": 3392,
+   "min": 3392,
+   "max": 3392
+  }
+ },
+ "zh/petar-dfa/ismatch": {
+  "ns": {
+   "median": 115035.0,
+   "min": 111809.0,
+   "max": 125588.0
+  },
+  "bytes": {
+   "median": 33504,
+   "min": 33504,
+   "max": 33504
+  },
+  "allocs": {
+   "median": 1396,
+   "min": 1396,
+   "max": 1396
+  }
+ },
+ "zh/petar-dfa/findall_miss": {
+  "ns": {
+   "median": 369743.0,
+   "min": 365331.0,
+   "max": 390344.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 800,
+   "min": 800,
+   "max": 800
+  }
+ },
+ "zh/petar-dfa/ismatch_miss": {
+  "ns": {
+   "median": 368852.0,
+   "min": 356157.0,
+   "max": 413039.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 1200,
+   "min": 1200,
+   "max": 1200
+  }
+ },
+ "zh/petar-dfa/footprint": {
+  "live": {
+   "median": 947712,
+   "min": 942392,
+   "max": 953048
+  },
+  "peak": {
+   "median": 11272192,
+   "min": 10993664,
+   "max": 11812864
+  }
+ },
+ "large/petar-dfa/build": {
+  "ns": {
+   "median": 1050548916.0,
+   "min": 1008360583.0,
+   "max": 1088199125.0
+  },
+  "bytes": {
+   "median": 1396769512,
+   "min": 1396769448,
+   "max": 1396769592
+  },
+  "allocs": {
+   "median": 83059861,
+   "min": 83059861,
+   "max": 83059862
+  }
+ },
+ "large/petar-dfa/findall": {
+  "ns": {
+   "median": 14668073.0,
+   "min": 7596881.0,
+   "max": 25410021.0
+  },
+  "bytes": {
+   "median": 1740568,
+   "min": 1740568,
+   "max": 1740568
+  },
+  "allocs": {
+   "median": 58822,
+   "min": 58822,
+   "max": 58822
+  }
+ },
+ "large/petar-dfa/reuse": {
+  "ns": {
+   "median": 9843685.0,
+   "min": 7880137.0,
+   "max": 37788975.0
+  },
+  "bytes": {
+   "median": 880168,
+   "min": 880168,
+   "max": 880168
+  },
+  "allocs": {
+   "median": 52407,
+   "min": 52407,
+   "max": 52407
+  }
+ },
+ "large/petar-dfa/ismatch": {
+  "ns": {
+   "median": 786452.0,
+   "min": 754417.0,
+   "max": 844523.0
+  },
+  "bytes": {
+   "median": 336000,
+   "min": 336000,
+   "max": 336000
+  },
+  "allocs": {
+   "median": 14000,
+   "min": 14000,
+   "max": 14000
+  }
+ },
+ "large/petar-dfa/findall_miss": {
+  "ns": {
+   "median": 4855667.0,
+   "min": 4147516.0,
+   "max": 11676118.0
+  },
+  "bytes": {
+   "median": 288000,
+   "min": 288000,
+   "max": 288000
+  },
+  "allocs": {
+   "median": 8000,
+   "min": 8000,
+   "max": 8000
+  }
+ },
+ "large/petar-dfa/ismatch_miss": {
+  "ns": {
+   "median": 5211521.0,
+   "min": 4226653.0,
+   "max": 22292736.0
+  },
+  "bytes": {
+   "median": 288000,
+   "min": 288000,
+   "max": 288000
+  },
+  "allocs": {
+   "median": 12000,
+   "min": 12000,
+   "max": 12000
+  }
+ },
+ "large/petar-dfa/footprint": {
+  "live": {
+   "median": 72484312,
+   "min": 72478880,
+   "max": 72484536
+  },
+  "peak": {
+   "median": 225804288,
+   "min": 225001472,
+   "max": 226476032
+  }
+ },
+ "wide/petar-dfa/build": {
+  "ns": {
+   "median": 40430958.0,
+   "min": 38630062.0,
+   "max": 43848438.0
+  },
+  "bytes": {
+   "median": 54413768,
+   "min": 54413712,
+   "max": 54413848
+  },
+  "allocs": {
+   "median": 3449922,
+   "min": 3449921,
+   "max": 3449922
+  }
+ },
+ "wide/petar-dfa/findall": {
+  "ns": {
+   "median": 1386232.0,
+   "min": 1359552.0,
+   "max": 1567195.0
+  },
+  "bytes": {
+   "median": 1031552,
+   "min": 1031552,
+   "max": 1031554
+  },
+  "allocs": {
+   "median": 31617,
+   "min": 31617,
+   "max": 31617
+  }
+ },
+ "wide/petar-dfa/reuse": {
+  "ns": {
+   "median": 1302648.0,
+   "min": 1289976.0,
+   "max": 1770662.0
+  },
+  "bytes": {
+   "median": 423680,
+   "min": 423680,
+   "max": 423680
+  },
+  "allocs": {
+   "median": 30416,
+   "min": 30416,
+   "max": 30416
+  }
+ },
+ "wide/petar-dfa/ismatch": {
+  "ns": {
+   "median": 34888.0,
+   "min": 34023.0,
+   "max": 46400.0
+  },
+  "bytes": {
+   "median": 33600,
+   "min": 33600,
+   "max": 33600
+  },
+  "allocs": {
+   "median": 1400,
+   "min": 1400,
+   "max": 1400
+  }
+ },
+ "wide/petar-dfa/findall_miss": {
+  "ns": {
+   "median": 610438.0,
+   "min": 604352.0,
+   "max": 1032473.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 800,
+   "min": 800,
+   "max": 800
+  }
+ },
+ "wide/petar-dfa/ismatch_miss": {
+  "ns": {
+   "median": 609623.0,
+   "min": 603492.0,
+   "max": 997908.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 1200,
+   "min": 1200,
+   "max": 1200
+  }
+ },
+ "wide/petar-dfa/footprint": {
+  "live": {
+   "median": 6460344,
+   "min": 6455024,
+   "max": 6460456
+  },
+  "peak": {
+   "median": 24313856,
+   "min": 24248320,
+   "max": 24444928
+  }
+ },
+ "small/anknown/build": {
+  "ns": {
+   "median": 8521.0,
+   "min": 8050.0,
+   "max": 26667.0
+  },
+  "bytes": {
+   "median": 30016,
+   "min": 30016,
+   "max": 30016
+  },
+  "allocs": {
+   "median": 278,
+   "min": 278,
+   "max": 278
+  }
+ },
+ "small/anknown/findall": {
+  "ns": {
+   "median": 2440.0,
+   "min": 2343.0,
+   "max": 2484.0
+  },
+  "bytes": {
+   "median": 2040,
+   "min": 2040,
+   "max": 2040
+  },
+  "allocs": {
+   "median": 31,
+   "min": 31,
+   "max": 31
+  }
+ },
+ "small/anknown/ismatch": {
+  "ns": {
+   "median": 277.9,
+   "min": 267.4,
+   "max": 283.5
+  },
+  "bytes": {
+   "median": 808,
+   "min": 808,
+   "max": 808
+  },
+  "allocs": {
+   "median": 3,
+   "min": 3,
+   "max": 3
+  }
+ },
+ "small/anknown/findall_miss": {
+  "ns": {
+   "median": 1859.0,
+   "min": 1762.0,
+   "max": 1873.0
+  },
+  "bytes": {
+   "median": 768,
+   "min": 768,
+   "max": 768
+  },
+  "allocs": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "small/anknown/ismatch_miss": {
+  "ns": {
+   "median": 1853.0,
+   "min": 1759.0,
+   "max": 1867.0
+  },
+  "bytes": {
+   "median": 768,
+   "min": 768,
+   "max": 768
+  },
+  "allocs": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "small/anknown/footprint": {
+  "live": {
+   "median": 9472,
+   "min": 9472,
+   "max": 14792
+  },
+  "peak": {
+   "median": 6209536,
+   "min": 6062080,
+   "max": 6389760
+  }
+ },
+ "zh/anknown/build": {
+  "ns": {
+   "median": 400376.0,
+   "min": 388418.0,
+   "max": 450051.0
+  },
+  "bytes": {
+   "median": 4302109,
+   "min": 4302108,
+   "max": 4302113
+  },
+  "allocs": {
+   "median": 3154,
+   "min": 3154,
+   "max": 3154
+  }
+ },
+ "zh/anknown/findall": {
+  "ns": {
+   "median": 517118.0,
+   "min": 505295.0,
+   "max": 541702.0
+  },
+  "bytes": {
+   "median": 223808,
+   "min": 223808,
+   "max": 223810
+  },
+  "allocs": {
+   "median": 1718,
+   "min": 1718,
+   "max": 1718
+  }
+ },
+ "zh/anknown/ismatch": {
+  "ns": {
+   "median": 278243.0,
+   "min": 270882.0,
+   "max": 513306.0
+  },
+  "bytes": {
+   "median": 187040,
+   "min": 187040,
+   "max": 187041
+  },
+  "allocs": {
+   "median": 592,
+   "min": 592,
+   "max": 592
+  }
+ },
+ "zh/anknown/findall_miss": {
+  "ns": {
+   "median": 505266.0,
+   "min": 497792.0,
+   "max": 666720.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179201
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "zh/anknown/ismatch_miss": {
+  "ns": {
+   "median": 511394.0,
+   "min": 497319.0,
+   "max": 578855.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179200
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "zh/anknown/footprint": {
+  "live": {
+   "median": 1935552,
+   "min": 1930248,
+   "max": 1935680
+  },
+  "peak": {
+   "median": 10715136,
+   "min": 10502144,
+   "max": 11026432
+  }
+ },
+ "large/anknown/build": {
+  "ns": {
+   "median": 82750334.0,
+   "min": 80137292.0,
+   "max": 105259125.0
+  },
+  "bytes": {
+   "median": 135460856,
+   "min": 135455536,
+   "max": 135460968
+  },
+  "allocs": {
+   "median": 1739675,
+   "min": 1739669,
+   "max": 1739676
+  }
+ },
+ "large/anknown/findall": {
+  "ns": {
+   "median": 14157531.0,
+   "min": 12765219.0,
+   "max": 52740236.0
+  },
+  "bytes": {
+   "median": 2568624,
+   "min": 2568624,
+   "max": 2568624
+  },
+  "allocs": {
+   "median": 25222,
+   "min": 25222,
+   "max": 25222
+  }
+ },
+ "large/anknown/ismatch": {
+  "ns": {
+   "median": 2167247.0,
+   "min": 2095157.0,
+   "max": 7810071.0
+  },
+  "bytes": {
+   "median": 1872000,
+   "min": 1872000,
+   "max": 1872000
+  },
+  "allocs": {
+   "median": 6000,
+   "min": 6000,
+   "max": 6000
+  }
+ },
+ "large/anknown/findall_miss": {
+  "ns": {
+   "median": 12672364.0,
+   "min": 12100875.0,
+   "max": 54225167.0
+  },
+  "bytes": {
+   "median": 1792000,
+   "min": 1792000,
+   "max": 1792000
+  },
+  "allocs": {
+   "median": 2000,
+   "min": 2000,
+   "max": 2000
+  }
+ },
+ "large/anknown/ismatch_miss": {
+  "ns": {
+   "median": 12768834.0,
+   "min": 12110983.0,
+   "max": 40779584.0
+  },
+  "bytes": {
+   "median": 1792000,
+   "min": 1792000,
+   "max": 1792000
+  },
+  "allocs": {
+   "median": 2000,
+   "min": 2000,
+   "max": 2000
+  }
+ },
+ "large/anknown/footprint": {
+  "live": {
+   "median": 15539744,
+   "min": 15534424,
+   "max": 15539856
+  },
+  "peak": {
+   "median": 104890368,
+   "min": 98336768,
+   "max": 108232704
+  }
+ },
+ "wide/anknown/build": {
+  "ns": {
+   "median": 2832562.0,
+   "min": 2703911.0,
+   "max": 3877369.0
+  },
+  "bytes": {
+   "median": 8799262,
+   "min": 8799248,
+   "max": 8799558
+  },
+  "allocs": {
+   "median": 90197,
+   "min": 90197,
+   "max": 90197
+  }
+ },
+ "wide/anknown/findall": {
+  "ns": {
+   "median": 931106.0,
+   "min": 867902.0,
+   "max": 1107532.0
+  },
+  "bytes": {
+   "median": 699457,
+   "min": 699456,
+   "max": 699466
+  },
+  "allocs": {
+   "median": 11473,
+   "min": 11473,
+   "max": 11473
+  }
+ },
+ "wide/anknown/ismatch": {
+  "ns": {
+   "median": 216926.0,
+   "min": 213883.0,
+   "max": 270507.0
+  },
+  "bytes": {
+   "median": 187200,
+   "min": 187200,
+   "max": 187201
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "wide/anknown/findall_miss": {
+  "ns": {
+   "median": 527385.0,
+   "min": 489060.0,
+   "max": 626122.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179202
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "wide/anknown/ismatch_miss": {
+  "ns": {
+   "median": 518942.0,
+   "min": 509111.0,
+   "max": 677712.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179200
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "wide/anknown/footprint": {
+  "live": {
+   "median": 2251080,
+   "min": 2240552,
+   "max": 2251192
+  },
+  "peak": {
+   "median": 14368768,
+   "min": 14254080,
+   "max": 14745600
+  }
+ },
+ "small/BobuSumisu/build": {
+  "ns": {
+   "median": 141639.0,
+   "min": 137743.0,
+   "max": 274574.0
+  },
+  "bytes": {
+   "median": 91962,
+   "min": 91962,
+   "max": 91963
+  },
+  "allocs": {
+   "median": 126,
+   "min": 126,
+   "max": 126
+  }
+ },
+ "small/BobuSumisu/findall": {
+  "ns": {
+   "median": 1281.0,
+   "min": 1268.0,
+   "max": 1668.0
+  },
+  "bytes": {
+   "median": 1489,
+   "min": 1488,
+   "max": 1489
+  },
+  "allocs": {
+   "median": 32,
+   "min": 32,
+   "max": 32
+  }
+ },
+ "small/BobuSumisu/reuse": {
+  "ns": {
+   "median": 377.3,
+   "min": 357.0,
+   "max": 596.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/BobuSumisu/ismatch": {
+  "ns": {
+   "median": 21.66,
+   "min": 21.09,
+   "max": 23.5
+  },
+  "bytes": {
+   "median": 32,
+   "min": 32,
+   "max": 32
+  },
+  "allocs": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "small/BobuSumisu/findall_miss": {
+  "ns": {
+   "median": 376.6,
+   "min": 358.3,
+   "max": 396.7
+  },
+  "bytes": {
+   "median": 24,
+   "min": 24,
+   "max": 24
+  },
+  "allocs": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "small/BobuSumisu/ismatch_miss": {
+  "ns": {
+   "median": 339.0,
+   "min": 323.4,
+   "max": 352.7
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/BobuSumisu/footprint": {
+  "live": {
+   "median": 39024,
+   "min": 39024,
+   "max": 39040
+  },
+  "peak": {
+   "median": 6225920,
+   "min": 6094848,
+   "max": 6373376
+  }
+ },
+ "zh/BobuSumisu/build": {
+  "ns": {
+   "median": 6008417.0,
+   "min": 5879315.0,
+   "max": 6121509.0
+  },
+  "bytes": {
+   "median": 2961548,
+   "min": 2961493,
+   "max": 2961592
+  },
+  "allocs": {
+   "median": 3731,
+   "min": 3731,
+   "max": 3732
+  }
+ },
+ "zh/BobuSumisu/findall": {
+  "ns": {
+   "median": 315388.0,
+   "min": 290388.0,
+   "max": 347135.0
+  },
+  "bytes": {
+   "median": 56893,
+   "min": 56890,
+   "max": 56902
+  },
+  "allocs": {
+   "median": 1914,
+   "min": 1914,
+   "max": 1914
+  }
+ },
+ "zh/BobuSumisu/reuse": {
+  "ns": {
+   "median": 247801.0,
+   "min": 241563.0,
+   "max": 263543.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/BobuSumisu/ismatch": {
+  "ns": {
+   "median": 71311.0,
+   "min": 68654.0,
+   "max": 85537.0
+  },
+  "bytes": {
+   "median": 6272,
+   "min": 6272,
+   "max": 6272
+  },
+  "allocs": {
+   "median": 196,
+   "min": 196,
+   "max": 196
+  }
+ },
+ "zh/BobuSumisu/findall_miss": {
+  "ns": {
+   "median": 261165.0,
+   "min": 245547.0,
+   "max": 268884.0
+  },
+  "bytes": {
+   "median": 4805,
+   "min": 4804,
+   "max": 4805
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "zh/BobuSumisu/ismatch_miss": {
+  "ns": {
+   "median": 243432.0,
+   "min": 239460.0,
+   "max": 256608.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/BobuSumisu/footprint": {
+  "live": {
+   "median": 1316240,
+   "min": 1316240,
+   "max": 1326880
+  },
+  "peak": {
+   "median": 9240576,
+   "min": 9191424,
+   "max": 9584640
+  }
+ },
+ "large/BobuSumisu/build": {
+  "ns": {
+   "median": 3718893042.0,
+   "min": 3425659583.0,
+   "max": 4021678708.0
+  },
+  "bytes": {
+   "median": 681452400,
+   "min": 681370368,
+   "max": 681476864
+  },
+  "allocs": {
+   "median": 820500,
+   "min": 820498,
+   "max": 820500
+  }
+ },
+ "large/BobuSumisu/findall": {
+  "ns": {
+   "median": 19822305.0,
+   "min": 14583771.0,
+   "max": 30556104.0
+  },
+  "bytes": {
+   "median": 951424,
+   "min": 951230,
+   "max": 951812
+  },
+  "allocs": {
+   "median": 27223,
+   "min": 27223,
+   "max": 27224
+  }
+ },
+ "large/BobuSumisu/reuse": {
+  "ns": {
+   "median": 16098750.0,
+   "min": 13946833.0,
+   "max": 20670736.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 5
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/BobuSumisu/ismatch": {
+  "ns": {
+   "median": 1532189.0,
+   "min": 1272006.0,
+   "max": 2428246.0
+  },
+  "bytes": {
+   "median": 64000,
+   "min": 64000,
+   "max": 64000
+  },
+  "allocs": {
+   "median": 2000,
+   "min": 2000,
+   "max": 2000
+  }
+ },
+ "large/BobuSumisu/findall_miss": {
+  "ns": {
+   "median": 15912500.0,
+   "min": 13957562.0,
+   "max": 24666597.0
+  },
+  "bytes": {
+   "median": 48290,
+   "min": 48290,
+   "max": 48386
+  },
+  "allocs": {
+   "median": 2000,
+   "min": 2000,
+   "max": 2000
+  }
+ },
+ "large/BobuSumisu/ismatch_miss": {
+  "ns": {
+   "median": 17516500.0,
+   "min": 13193625.0,
+   "max": 19663948.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/BobuSumisu/footprint": {
+  "live": {
+   "median": 299382104,
+   "min": 299381992,
+   "max": 299382232
+  },
+  "peak": {
+   "median": 680640512,
+   "min": 678248448,
+   "max": 684490752
+  }
+ },
+ "wide/BobuSumisu/build": {
+  "ns": {
+   "median": 27001604.0,
+   "min": 25859458.0,
+   "max": 28155833.0
+  },
+  "bytes": {
+   "median": 23736272,
+   "min": 23736056,
+   "max": 23736496
+  },
+  "allocs": {
+   "median": 23250,
+   "min": 23250,
+   "max": 23251
+  }
+ },
+ "wide/BobuSumisu/findall": {
+  "ns": {
+   "median": 818750.0,
+   "min": 758912.0,
+   "max": 1598179.0
+  },
+  "bytes": {
+   "median": 606460,
+   "min": 606441,
+   "max": 606470
+  },
+  "allocs": {
+   "median": 11673,
+   "min": 11673,
+   "max": 11673
+  }
+ },
+ "wide/BobuSumisu/reuse": {
+  "ns": {
+   "median": 408037.0,
+   "min": 388516.0,
+   "max": 410909.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/BobuSumisu/ismatch": {
+  "ns": {
+   "median": 11294.0,
+   "min": 10545.0,
+   "max": 11726.0
+  },
+  "bytes": {
+   "median": 6400,
+   "min": 6400,
+   "max": 6400
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "wide/BobuSumisu/findall_miss": {
+  "ns": {
+   "median": 318383.0,
+   "min": 300726.0,
+   "max": 335220.0
+  },
+  "bytes": {
+   "median": 4806,
+   "min": 4805,
+   "max": 4806
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "wide/BobuSumisu/ismatch_miss": {
+  "ns": {
+   "median": 299904.0,
+   "min": 283510.0,
+   "max": 977685.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/BobuSumisu/footprint": {
+  "live": {
+   "median": 10726248,
+   "min": 10726248,
+   "max": 10731680
+  },
+  "peak": {
+   "median": 25559040,
+   "min": 25493504,
+   "max": 25624576
+  }
+ },
+ "small/gansidui/build": {
+  "ns": {
+   "median": 4464.0,
+   "min": 4276.0,
+   "max": 5319.0
+  },
+  "bytes": {
+   "median": 8768,
+   "min": 8768,
+   "max": 8768
+  },
+  "allocs": {
+   "median": 140,
+   "min": 140,
+   "max": 140
+  }
+ },
+ "small/gansidui/findall": {
+  "ns": {
+   "median": 2589.0,
+   "min": 2418.0,
+   "max": 2694.0
+  },
+  "bytes": {
+   "median": 832,
+   "min": 832,
+   "max": 832
+  },
+  "allocs": {
+   "median": 27,
+   "min": 27,
+   "max": 27
+  }
+ },
+ "small/gansidui/findall_miss": {
+  "ns": {
+   "median": 2393.0,
+   "min": 2242.0,
+   "max": 2483.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/gansidui/footprint": {
+  "live": {
+   "median": 4336,
+   "min": 4320,
+   "max": 9768
+  },
+  "peak": {
+   "median": 6111232,
+   "min": 6029312,
+   "max": 6340608
+  }
+ },
+ "zh/gansidui/build": {
+  "ns": {
+   "median": 64535.0,
+   "min": 61925.0,
+   "max": 69870.0
+  },
+  "bytes": {
+   "median": 111624,
+   "min": 111624,
+   "max": 111624
+  },
+  "allocs": {
+   "median": 1738,
+   "min": 1738,
+   "max": 1738
+  }
+ },
+ "zh/gansidui/findall": {
+  "ns": {
+   "median": 497162.0,
+   "min": 457021.0,
+   "max": 565639.0
+  },
+  "bytes": {
+   "median": 23336,
+   "min": 23336,
+   "max": 23336
+  },
+  "allocs": {
+   "median": 1084,
+   "min": 1084,
+   "max": 1084
+  }
+ },
+ "zh/gansidui/findall_miss": {
+  "ns": {
+   "median": 523865.0,
+   "min": 495999.0,
+   "max": 590660.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/gansidui/footprint": {
+  "live": {
+   "median": 84328,
+   "min": 84328,
+   "max": 84344
+  },
+  "peak": {
+   "median": 6258688,
+   "min": 6094848,
+   "max": 6373376
+  }
+ },
+ "large/gansidui/build": {
+  "ns": {
+   "median": 110821833.0,
+   "min": 102590959.0,
+   "max": 144914458.0
+  },
+  "bytes": {
+   "median": 72063712,
+   "min": 72058392,
+   "max": 72063824
+  },
+  "allocs": {
+   "median": 1109354,
+   "min": 1109348,
+   "max": 1109355
+  }
+ },
+ "large/gansidui/findall": {
+  "ns": {
+   "median": 31221521.0,
+   "min": 27696104.0,
+   "max": 74784625.0
+  },
+  "bytes": {
+   "median": 432072,
+   "min": 432072,
+   "max": 432072
+  },
+  "allocs": {
+   "median": 17370,
+   "min": 17370,
+   "max": 17370
+  }
+ },
+ "large/gansidui/findall_miss": {
+  "ns": {
+   "median": 33252229.0,
+   "min": 29564062.0,
+   "max": 58203917.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/gansidui/footprint": {
+  "live": {
+   "median": 57874288,
+   "min": 57874064,
+   "max": 57879944
+  },
+  "peak": {
+   "median": 84770816,
+   "min": 84738048,
+   "max": 84951040
+  }
+ },
+ "wide/gansidui/build": {
+  "ns": {
+   "median": 1135260.0,
+   "min": 1097493.0,
+   "max": 1282111.0
+  },
+  "bytes": {
+   "median": 1872154,
+   "min": 1872153,
+   "max": 1872173
+  },
+  "allocs": {
+   "median": 30091,
+   "min": 30091,
+   "max": 30091
+  }
+ },
+ "wide/gansidui/findall": {
+  "ns": {
+   "median": 898226.0,
+   "min": 876778.0,
+   "max": 1004390.0
+  },
+  "bytes": {
+   "median": 351104,
+   "min": 351104,
+   "max": 351107
+  },
+  "allocs": {
+   "median": 10673,
+   "min": 10673,
+   "max": 10673
+  }
+ },
+ "wide/gansidui/findall_miss": {
+  "ns": {
+   "median": 493138.0,
+   "min": 485345.0,
+   "max": 511260.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/gansidui/footprint": {
+  "live": {
+   "median": 1103904,
+   "min": 1098584,
+   "max": 1109224
+  },
+  "peak": {
+   "median": 8404992,
+   "min": 8273920,
+   "max": 8536064
+  }
+ },
+ "small/iohub/build": {
+  "ns": {
+   "median": 5717.0,
+   "min": 5554.0,
+   "max": 7015.0
+  },
+  "bytes": {
+   "median": 34632,
+   "min": 34632,
+   "max": 34632
+  },
+  "allocs": {
+   "median": 117,
+   "min": 117,
+   "max": 117
+  }
+ },
+ "small/iohub/findall": {
+  "ns": {
+   "median": 1095.0,
+   "min": 1077.0,
+   "max": 1428.0
+  },
+  "bytes": {
+   "median": 1265,
+   "min": 1264,
+   "max": 1266
+  },
+  "allocs": {
+   "median": 25,
+   "min": 25,
+   "max": 25
+  }
+ },
+ "small/iohub/findall_miss": {
+  "ns": {
+   "median": 419.0,
+   "min": 403.1,
+   "max": 491.9
+  },
+  "bytes": {
+   "median": 16,
+   "min": 16,
+   "max": 16
+  },
+  "allocs": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "small/iohub/footprint": {
+  "live": {
+   "median": 29136,
+   "min": 23816,
+   "max": 29152
+  },
+  "peak": {
+   "median": 6127616,
+   "min": 5980160,
+   "max": 6553600
+  }
+ },
+ "zh/iohub/build": {
+  "ns": {
+   "median": 112148.0,
+   "min": 103065.0,
+   "max": 148228.0
+  },
+  "bytes": {
+   "median": 246985,
+   "min": 246984,
+   "max": 246985
+  },
+  "allocs": {
+   "median": 3708,
+   "min": 3708,
+   "max": 3708
+  }
+ },
+ "zh/iohub/findall": {
+  "ns": {
+   "median": 432992.0,
+   "min": 398317.0,
+   "max": 473235.0
+  },
+  "bytes": {
+   "median": 46696,
+   "min": 46232,
+   "max": 46730
+  },
+  "allocs": {
+   "median": 1080,
+   "min": 1080,
+   "max": 1080
+  }
+ },
+ "zh/iohub/findall_miss": {
+  "ns": {
+   "median": 418416.0,
+   "min": 391827.0,
+   "max": 433224.0
+  },
+  "bytes": {
+   "median": 3670,
+   "min": 3208,
+   "max": 3701
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "zh/iohub/footprint": {
+  "live": {
+   "median": 97784,
+   "min": 97768,
+   "max": 108408
+  },
+  "peak": {
+   "median": 6356992,
+   "min": 6275072,
+   "max": 6602752
+  }
+ },
+ "large/iohub/build": {
+  "ns": {
+   "median": 33439834.0,
+   "min": 32902730.0,
+   "max": 43038917.0
+  },
+  "bytes": {
+   "median": 62155960,
+   "min": 62155944,
+   "max": 62156064
+  },
+  "allocs": {
+   "median": 871250,
+   "min": 871250,
+   "max": 871251
+  }
+ },
+ "large/iohub/findall": {
+  "ns": {
+   "median": 8497562.0,
+   "min": 7675851.0,
+   "max": 10857475.0
+  },
+  "bytes": {
+   "median": 752494,
+   "min": 743125,
+   "max": 756308
+  },
+  "allocs": {
+   "median": 16807,
+   "min": 16807,
+   "max": 16807
+  }
+ },
+ "large/iohub/findall_miss": {
+  "ns": {
+   "median": 7510012.0,
+   "min": 6412224.0,
+   "max": 12621708.0
+  },
+  "bytes": {
+   "median": 41534,
+   "min": 40343,
+   "max": 43124
+  },
+  "allocs": {
+   "median": 2000,
+   "min": 2000,
+   "max": 2000
+  }
+ },
+ "large/iohub/footprint": {
+  "live": {
+   "median": 25680440,
+   "min": 25680440,
+   "max": 25685888
+  },
+  "peak": {
+   "median": 54345728,
+   "min": 54296576,
+   "max": 55410688
+  }
+ },
+ "wide/iohub/build": {
+  "ns": {
+   "median": 2117587.0,
+   "min": 2066215.0,
+   "max": 2226689.0
+  },
+  "bytes": {
+   "median": 3376740,
+   "min": 3376734,
+   "max": 3376749
+  },
+  "allocs": {
+   "median": 31780,
+   "min": 31780,
+   "max": 31780
+  }
+ },
+ "wide/iohub/findall": {
+  "ns": {
+   "median": 782385.0,
+   "min": 742652.0,
+   "max": 794746.0
+  },
+  "bytes": {
+   "median": 478005,
+   "min": 477173,
+   "max": 478040
+  },
+  "allocs": {
+   "median": 10072,
+   "min": 10072,
+   "max": 10072
+  }
+ },
+ "wide/iohub/findall_miss": {
+  "ns": {
+   "median": 276530.0,
+   "min": 267249.0,
+   "max": 810155.0
+  },
+  "bytes": {
+   "median": 3509,
+   "min": 3205,
+   "max": 3592
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "wide/iohub/footprint": {
+  "live": {
+   "median": 1452000,
+   "min": 1446680,
+   "max": 1457320
+  },
+  "peak": {
+   "median": 10469376,
+   "min": 10223616,
+   "max": 10747904
+  }
+ },
+ "small/coregx/build": {
+  "ns": {
+   "median": 4724.0,
+   "min": 4626.0,
+   "max": 5445.0
+  },
+  "bytes": {
+   "median": 19248,
+   "min": 19248,
+   "max": 19248
+  },
+  "allocs": {
+   "median": 83,
+   "min": 83,
+   "max": 83
+  }
+ },
+ "small/coregx/findall": {
+  "ns": {
+   "median": 412.6,
+   "min": 407.8,
+   "max": 444.9
+  },
+  "bytes": {
+   "median": 1488,
+   "min": 1488,
+   "max": 1488
+  },
+  "allocs": {
+   "median": 5,
+   "min": 5,
+   "max": 5
+  }
+ },
+ "small/coregx/ismatch": {
+  "ns": {
+   "median": 21.52,
+   "min": 21.08,
+   "max": 22.5
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/coregx/findall_miss": {
+  "ns": {
+   "median": 269.7,
+   "min": 265.7,
+   "max": 283.3
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/coregx/ismatch_miss": {
+  "ns": {
+   "median": 705.4,
+   "min": 688.6,
+   "max": 731.7
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/coregx/footprint": {
+  "live": {
+   "median": 3584,
+   "min": 3584,
+   "max": 9016
+  },
+  "peak": {
+   "median": 6127616,
+   "min": 5996544,
+   "max": 6291456
+  }
+ },
+ "zh/coregx/build": {
+  "ns": {
+   "median": 479144.0,
+   "min": 460141.0,
+   "max": 538838.0
+  },
+  "bytes": {
+   "median": 1335947,
+   "min": 1335945,
+   "max": 1335955
+  },
+  "allocs": {
+   "median": 1586,
+   "min": 1586,
+   "max": 1586
+  }
+ },
+ "zh/coregx/findall": {
+  "ns": {
+   "median": 212724.0,
+   "min": 208387.0,
+   "max": 218709.0
+  },
+  "bytes": {
+   "median": 44976,
+   "min": 44976,
+   "max": 44977
+  },
+  "allocs": {
+   "median": 456,
+   "min": 456,
+   "max": 456
+  }
+ },
+ "zh/coregx/ismatch": {
+  "ns": {
+   "median": 390136.0,
+   "min": 371630.0,
+   "max": 396062.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/coregx/findall_miss": {
+  "ns": {
+   "median": 192110.0,
+   "min": 187865.0,
+   "max": 196226.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/coregx/ismatch_miss": {
+  "ns": {
+   "median": 1739217.0,
+   "min": 1639606.0,
+   "max": 1751804.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/coregx/footprint": {
+  "live": {
+   "median": 666888,
+   "min": 666888,
+   "max": 672208
+  },
+  "peak": {
+   "median": 7553024,
+   "min": 7438336,
+   "max": 7766016
+  }
+ },
+ "large/coregx/build": {
+  "ns": {
+   "median": 146927125.0,
+   "min": 139889917.0,
+   "max": 175795750.0
+  },
+  "bytes": {
+   "median": 189296952,
+   "min": 189296904,
+   "max": 189297048
+  },
+  "allocs": {
+   "median": 389075,
+   "min": 389075,
+   "max": 389076
+  }
+ },
+ "large/coregx/findall": {
+  "ns": {
+   "median": 4763580.0,
+   "min": 3263958.0,
+   "max": 6422949.0
+  },
+  "bytes": {
+   "median": 860424,
+   "min": 860424,
+   "max": 860424
+  },
+  "allocs": {
+   "median": 6416,
+   "min": 6416,
+   "max": 6416
+  }
+ },
+ "large/coregx/ismatch": {
+  "ns": {
+   "median": 629730.0,
+   "min": 592967.0,
+   "max": 668679.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/coregx/findall_miss": {
+  "ns": {
+   "median": 3591865.0,
+   "min": 2823475.0,
+   "max": 6021758.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/coregx/ismatch_miss": {
+  "ns": {
+   "median": 3574725.0,
+   "min": 2956941.0,
+   "max": 7043338.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/coregx/footprint": {
+  "live": {
+   "median": 40754184,
+   "min": 40754072,
+   "max": 40759504
+  },
+  "peak": {
+   "median": 150159360,
+   "min": 139919360,
+   "max": 153763840
+  }
+ },
+ "wide/coregx/build": {
+  "ns": {
+   "median": 3367435.0,
+   "min": 3122713.0,
+   "max": 3629003.0
+  },
+  "bytes": {
+   "median": 12549593,
+   "min": 12549592,
+   "max": 12549604
+  },
+  "allocs": {
+   "median": 30375,
+   "min": 30375,
+   "max": 30375
+  }
+ },
+ "wide/coregx/findall": {
+  "ns": {
+   "median": 383706.0,
+   "min": 364002.0,
+   "max": 418748.0
+  },
+  "bytes": {
+   "median": 607872,
+   "min": 607872,
+   "max": 607873
+  },
+  "allocs": {
+   "median": 1201,
+   "min": 1201,
+   "max": 1201
+  }
+ },
+ "wide/coregx/ismatch": {
+  "ns": {
+   "median": 7263.0,
+   "min": 7003.0,
+   "max": 7403.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/coregx/findall_miss": {
+  "ns": {
+   "median": 217461.0,
+   "min": 211864.0,
+   "max": 223482.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/coregx/ismatch_miss": {
+  "ns": {
+   "median": 235440.0,
+   "min": 228765.0,
+   "max": 243019.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/coregx/footprint": {
+  "live": {
+   "median": 5814960,
+   "min": 5809640,
+   "max": 5820168
+  },
+  "peak": {
+   "median": 18382848,
+   "min": 18087936,
+   "max": 18743296
+  }
+ },
+ "small/china-tjj/build": {
+  "ns": {
+   "median": 1318.0,
+   "min": 1291.0,
+   "max": 1337.0
+  },
+  "bytes": {
+   "median": 584,
+   "min": 584,
+   "max": 584
+  },
+  "allocs": {
+   "median": 12,
+   "min": 12,
+   "max": 12
+  }
+ },
+ "small/china-tjj/findall": {
+  "ns": {
+   "median": 2143.0,
+   "min": 2048.0,
+   "max": 2229.0
+  },
+  "bytes": {
+   "median": 2720,
+   "min": 2720,
+   "max": 2720
+  },
+  "allocs": {
+   "median": 6,
+   "min": 6,
+   "max": 6
+  }
+ },
+ "small/china-tjj/reuse": {
+  "ns": {
+   "median": 1866.0,
+   "min": 1836.0,
+   "max": 2080.0
+  },
+  "bytes": {
+   "median": 72,
+   "min": 72,
+   "max": 72
+  },
+  "allocs": {
+   "median": 3,
+   "min": 3,
+   "max": 3
+  }
+ },
+ "small/china-tjj/ismatch": {
+  "ns": {
+   "median": 34.17,
+   "min": 33.22,
+   "max": 39.8
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj/findall_miss": {
+  "ns": {
+   "median": 1785.0,
+   "min": 1748.0,
+   "max": 2023.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj/ismatch_miss": {
+  "ns": {
+   "median": 1767.0,
+   "min": 1725.0,
+   "max": 1908.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj/footprint": {
+  "live": {
+   "median": -2240,
+   "min": -2240,
+   "max": 3192
+  },
+  "peak": {
+   "median": 6094848,
+   "min": 5980160,
+   "max": 6356992
+  }
+ },
+ "zh/china-tjj/build": {
+  "ns": {
+   "median": 29991.0,
+   "min": 29605.0,
+   "max": 30719.0
+  },
+  "bytes": {
+   "median": 6072,
+   "min": 6072,
+   "max": 6072
+  },
+  "allocs": {
+   "median": 12,
+   "min": 12,
+   "max": 12
+  }
+ },
+ "zh/china-tjj/findall": {
+  "ns": {
+   "median": 922003.0,
+   "min": 864425.0,
+   "max": 1080477.0
+  },
+  "bytes": {
+   "median": 84320,
+   "min": 84320,
+   "max": 84321
+  },
+  "allocs": {
+   "median": 638,
+   "min": 638,
+   "max": 638
+  }
+ },
+ "zh/china-tjj/reuse": {
+  "ns": {
+   "median": 901262.0,
+   "min": 847530.0,
+   "max": 1032149.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "zh/china-tjj/ismatch": {
+  "ns": {
+   "median": 209839.0,
+   "min": 198378.0,
+   "max": 230942.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj/findall_miss": {
+  "ns": {
+   "median": 906098.0,
+   "min": 849520.0,
+   "max": 939068.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj/ismatch_miss": {
+  "ns": {
+   "median": 905627.0,
+   "min": 871623.0,
+   "max": 925732.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj/footprint": {
+  "live": {
+   "median": 2704,
+   "min": 2704,
+   "max": 8152
+  },
+  "peak": {
+   "median": 6176768,
+   "min": 6045696,
+   "max": 6242304
+  }
+ },
+ "large/china-tjj/build": {
+  "ns": {
+   "median": 34738375.0,
+   "min": 32723146.0,
+   "max": 160593708.0
+  },
+  "bytes": {
+   "median": 4186488,
+   "min": 4186488,
+   "max": 4186496
+  },
+  "allocs": {
+   "median": 12,
+   "min": 12,
+   "max": 12
+  }
+ },
+ "large/china-tjj/findall": {
+  "ns": {
+   "median": 16204646.0,
+   "min": 14735677.0,
+   "max": 29196486.0
+  },
+  "bytes": {
+   "median": 1566032,
+   "min": 1566032,
+   "max": 1566032
+  },
+  "allocs": {
+   "median": 8415,
+   "min": 8415,
+   "max": 8415
+  }
+ },
+ "large/china-tjj/reuse": {
+  "ns": {
+   "median": 15863344.0,
+   "min": 14500166.0,
+   "max": 17517222.0
+  },
+  "bytes": {
+   "median": 144000,
+   "min": 144000,
+   "max": 144004
+  },
+  "allocs": {
+   "median": 6000,
+   "min": 6000,
+   "max": 6000
+  }
+ },
+ "large/china-tjj/ismatch": {
+  "ns": {
+   "median": 2028722.0,
+   "min": 1917481.0,
+   "max": 2079752.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj/findall_miss": {
+  "ns": {
+   "median": 15245875.0,
+   "min": 14529271.0,
+   "max": 17406653.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj/ismatch_miss": {
+  "ns": {
+   "median": 15471396.0,
+   "min": 14572250.0,
+   "max": 17511903.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj/footprint": {
+  "live": {
+   "median": 3774096,
+   "min": 3774096,
+   "max": 3779416
+  },
+  "peak": {
+   "median": 12484608,
+   "min": 12320768,
+   "max": 12763136
+  }
+ },
+ "wide/china-tjj/build": {
+  "ns": {
+   "median": 866755.0,
+   "min": 855326.0,
+   "max": 1213685.0
+  },
+  "bytes": {
+   "median": 220024,
+   "min": 220024,
+   "max": 220026
+  },
+  "allocs": {
+   "median": 36,
+   "min": 36,
+   "max": 36
+  }
+ },
+ "wide/china-tjj/findall": {
+  "ns": {
+   "median": 885562.0,
+   "min": 858106.0,
+   "max": 939396.0
+  },
+  "bytes": {
+   "median": 1155330,
+   "min": 1155328,
+   "max": 1155335
+  },
+  "allocs": {
+   "median": 1399,
+   "min": 1399,
+   "max": 1399
+  }
+ },
+ "wide/china-tjj/reuse": {
+  "ns": {
+   "median": 748785.0,
+   "min": 741109.0,
+   "max": 774142.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "wide/china-tjj/ismatch": {
+  "ns": {
+   "median": 14896.0,
+   "min": 14605.0,
+   "max": 15915.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj/findall_miss": {
+  "ns": {
+   "median": 567103.0,
+   "min": 554699.0,
+   "max": 618013.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj/ismatch_miss": {
+  "ns": {
+   "median": 567150.0,
+   "min": 547026.0,
+   "max": 638020.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj/footprint": {
+  "live": {
+   "median": 176168,
+   "min": 176152,
+   "max": 181488
+  },
+  "peak": {
+   "median": 7028736,
+   "min": 6848512,
+   "max": 7192576
+  }
+ },
+ "small/china-tjj-fast/build": {
+  "ns": {
+   "median": 1286.0,
+   "min": 1270.0,
+   "max": 1343.0
+  },
+  "bytes": {
+   "median": 792,
+   "min": 792,
+   "max": 792
+  },
+  "allocs": {
+   "median": 14,
+   "min": 14,
+   "max": 14
+  }
+ },
+ "small/china-tjj-fast/findall": {
+  "ns": {
+   "median": 1913.0,
+   "min": 1871.0,
+   "max": 2061.0
+  },
+  "bytes": {
+   "median": 2720,
+   "min": 2720,
+   "max": 2720
+  },
+  "allocs": {
+   "median": 6,
+   "min": 6,
+   "max": 6
+  }
+ },
+ "small/china-tjj-fast/reuse": {
+  "ns": {
+   "median": 1610.0,
+   "min": 1574.0,
+   "max": 1668.0
+  },
+  "bytes": {
+   "median": 72,
+   "min": 72,
+   "max": 72
+  },
+  "allocs": {
+   "median": 3,
+   "min": 3,
+   "max": 3
+  }
+ },
+ "small/china-tjj-fast/ismatch": {
+  "ns": {
+   "median": 27.46,
+   "min": 27.01,
+   "max": 27.99
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj-fast/findall_miss": {
+  "ns": {
+   "median": 1561.0,
+   "min": 1531.0,
+   "max": 1985.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj-fast/ismatch_miss": {
+  "ns": {
+   "median": 1567.0,
+   "min": 1546.0,
+   "max": 1824.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/china-tjj-fast/footprint": {
+  "live": {
+   "median": -2192,
+   "min": -2192,
+   "max": 3256
+  },
+  "peak": {
+   "median": 6258688,
+   "min": 6045696,
+   "max": 6406144
+  }
+ },
+ "zh/china-tjj-fast/build": {
+  "ns": {
+   "median": 26502.0,
+   "min": 25961.0,
+   "max": 27024.0
+  },
+  "bytes": {
+   "median": 16792,
+   "min": 16792,
+   "max": 16792
+  },
+  "allocs": {
+   "median": 28,
+   "min": 28,
+   "max": 28
+  }
+ },
+ "zh/china-tjj-fast/findall": {
+  "ns": {
+   "median": 906183.0,
+   "min": 866053.0,
+   "max": 919608.0
+  },
+  "bytes": {
+   "median": 84320,
+   "min": 84320,
+   "max": 84320
+  },
+  "allocs": {
+   "median": 638,
+   "min": 638,
+   "max": 638
+  }
+ },
+ "zh/china-tjj-fast/reuse": {
+  "ns": {
+   "median": 888085.0,
+   "min": 857242.0,
+   "max": 927446.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "zh/china-tjj-fast/ismatch": {
+  "ns": {
+   "median": 207919.0,
+   "min": 202471.0,
+   "max": 214526.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj-fast/findall_miss": {
+  "ns": {
+   "median": 888288.0,
+   "min": 839989.0,
+   "max": 1647446.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj-fast/ismatch_miss": {
+  "ns": {
+   "median": 880428.0,
+   "min": 847736.0,
+   "max": 984084.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/china-tjj-fast/footprint": {
+  "live": {
+   "median": 9048,
+   "min": 3728,
+   "max": 9160
+  },
+  "peak": {
+   "median": 6258688,
+   "min": 6160384,
+   "max": 6438912
+  }
+ },
+ "large/china-tjj-fast/build": {
+  "ns": {
+   "median": 25450250.0,
+   "min": 24272945.0,
+   "max": 28773500.0
+  },
+  "bytes": {
+   "median": 12570592,
+   "min": 12570592,
+   "max": 12570648
+  },
+  "allocs": {
+   "median": 4279,
+   "min": 4279,
+   "max": 4279
+  }
+ },
+ "large/china-tjj-fast/findall": {
+  "ns": {
+   "median": 13986417.0,
+   "min": 13375688.0,
+   "max": 16181500.0
+  },
+  "bytes": {
+   "median": 1566032,
+   "min": 1566032,
+   "max": 1566032
+  },
+  "allocs": {
+   "median": 8415,
+   "min": 8415,
+   "max": 8415
+  }
+ },
+ "large/china-tjj-fast/reuse": {
+  "ns": {
+   "median": 13589281.0,
+   "min": 13037552.0,
+   "max": 13726031.0
+  },
+  "bytes": {
+   "median": 144000,
+   "min": 144000,
+   "max": 144000
+  },
+  "allocs": {
+   "median": 6000,
+   "min": 6000,
+   "max": 6000
+  }
+ },
+ "large/china-tjj-fast/ismatch": {
+  "ns": {
+   "median": 1708592.0,
+   "min": 1663985.0,
+   "max": 1780553.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj-fast/findall_miss": {
+  "ns": {
+   "median": 13485562.0,
+   "min": 13230010.0,
+   "max": 13801323.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj-fast/ismatch_miss": {
+  "ns": {
+   "median": 13472792.0,
+   "min": 12859354.0,
+   "max": 14511740.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/china-tjj-fast/footprint": {
+  "live": {
+   "median": 4937360,
+   "min": 4937360,
+   "max": 4942696
+  },
+  "peak": {
+   "median": 18808832,
+   "min": 18546688,
+   "max": 19709952
+  }
+ },
+ "wide/china-tjj-fast/build": {
+  "ns": {
+   "median": 1054405.0,
+   "min": 991020.0,
+   "max": 1092279.0
+  },
+  "bytes": {
+   "median": 752269,
+   "min": 752264,
+   "max": 752272
+  },
+  "allocs": {
+   "median": 120,
+   "min": 120,
+   "max": 120
+  }
+ },
+ "wide/china-tjj-fast/findall": {
+  "ns": {
+   "median": 813020.0,
+   "min": 775425.0,
+   "max": 838038.0
+  },
+  "bytes": {
+   "median": 1155330,
+   "min": 1155329,
+   "max": 1155335
+  },
+  "allocs": {
+   "median": 1399,
+   "min": 1399,
+   "max": 1399
+  }
+ },
+ "wide/china-tjj-fast/reuse": {
+  "ns": {
+   "median": 670784.0,
+   "min": 659460.0,
+   "max": 678683.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "wide/china-tjj-fast/ismatch": {
+  "ns": {
+   "median": 13897.0,
+   "min": 13789.0,
+   "max": 14780.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj-fast/findall_miss": {
+  "ns": {
+   "median": 523615.0,
+   "min": 516951.0,
+   "max": 614864.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj-fast/ismatch_miss": {
+  "ns": {
+   "median": 524909.0,
+   "min": 513302.0,
+   "max": 689335.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/china-tjj-fast/footprint": {
+  "live": {
+   "median": 201952,
+   "min": 196632,
+   "max": 202176
+  },
+  "peak": {
+   "median": 7307264,
+   "min": 7077888,
+   "max": 7684096
+  }
+ },
+ "small/RRethy/build": {
+  "ns": {
+   "median": 11060.0,
+   "min": 10783.0,
+   "max": 16304.0
+  },
+  "bytes": {
+   "median": 99592,
+   "min": 99592,
+   "max": 99592
+  },
+  "allocs": {
+   "median": 61,
+   "min": 61,
+   "max": 61
+  }
+ },
+ "small/RRethy/findall": {
+  "ns": {
+   "median": 859.5,
+   "min": 851.0,
+   "max": 986.3
+  },
+  "bytes": {
+   "median": 1216,
+   "min": 1216,
+   "max": 1216
+  },
+  "allocs": {
+   "median": 27,
+   "min": 27,
+   "max": 27
+  }
+ },
+ "small/RRethy/findall_miss": {
+  "ns": {
+   "median": 418.2,
+   "min": 411.3,
+   "max": 421.4
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "small/RRethy/footprint": {
+  "live": {
+   "median": 95920,
+   "min": 95920,
+   "max": 101352
+  },
+  "peak": {
+   "median": 6324224,
+   "min": 6225920,
+   "max": 6422528
+  }
+ },
+ "zh/RRethy/build": {
+  "ns": {
+   "median": 64349.0,
+   "min": 61662.0,
+   "max": 97782.0
+  },
+  "bytes": {
+   "median": 118560,
+   "min": 118560,
+   "max": 118561
+  },
+  "allocs": {
+   "median": 1438,
+   "min": 1438,
+   "max": 1438
+  }
+ },
+ "zh/RRethy/findall": {
+  "ns": {
+   "median": 360033.0,
+   "min": 345982.0,
+   "max": 368498.0
+  },
+  "bytes": {
+   "median": 37416,
+   "min": 37416,
+   "max": 37416
+  },
+  "allocs": {
+   "median": 1084,
+   "min": 1084,
+   "max": 1084
+  }
+ },
+ "zh/RRethy/findall_miss": {
+  "ns": {
+   "median": 356823.0,
+   "min": 340519.0,
+   "max": 368163.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "zh/RRethy/footprint": {
+  "live": {
+   "median": 98048,
+   "min": 98048,
+   "max": 103368
+  },
+  "peak": {
+   "median": 6275072,
+   "min": 6209536,
+   "max": 6602752
+  }
+ },
+ "large/RRethy/build": {
+  "ns": {
+   "median": 35913770.0,
+   "min": 33321229.0,
+   "max": 73923500.0
+  },
+  "bytes": {
+   "median": 123288496,
+   "min": 123288424,
+   "max": 123291100
+  },
+  "allocs": {
+   "median": 340619,
+   "min": 340618,
+   "max": 340621
+  }
+ },
+ "large/RRethy/findall": {
+  "ns": {
+   "median": 5147533.0,
+   "min": 4727104.0,
+   "max": 7067815.0
+  },
+  "bytes": {
+   "median": 668984,
+   "min": 668984,
+   "max": 668984
+  },
+  "allocs": {
+   "median": 17370,
+   "min": 17370,
+   "max": 17370
+  }
+ },
+ "large/RRethy/findall_miss": {
+  "ns": {
+   "median": 4642688.0,
+   "min": 4332128.0,
+   "max": 5788196.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "large/RRethy/footprint": {
+  "live": {
+   "median": 15171632,
+   "min": 15166328,
+   "max": 15171760
+  },
+  "peak": {
+   "median": 55541760,
+   "min": 52428800,
+   "max": 58720256
+  }
+ },
+ "wide/RRethy/build": {
+  "ns": {
+   "median": 849250.0,
+   "min": 836294.0,
+   "max": 878855.0
+  },
+  "bytes": {
+   "median": 4243551,
+   "min": 4243545,
+   "max": 4243556
+  },
+  "allocs": {
+   "median": 21015,
+   "min": 21015,
+   "max": 21015
+  }
+ },
+ "wide/RRethy/findall": {
+  "ns": {
+   "median": 551535.0,
+   "min": 547594.0,
+   "max": 594070.0
+  },
+  "bytes": {
+   "median": 509058,
+   "min": 509056,
+   "max": 509062
+  },
+  "allocs": {
+   "median": 10673,
+   "min": 10673,
+   "max": 10673
+  }
+ },
+ "wide/RRethy/findall_miss": {
+  "ns": {
+   "median": 223309.0,
+   "min": 222969.0,
+   "max": 235629.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "wide/RRethy/footprint": {
+  "live": {
+   "median": 642344,
+   "min": 637136,
+   "max": 642344
+  },
+  "peak": {
+   "median": 10649600,
+   "min": 10518528,
+   "max": 11190272
+  }
+ },
+ "mixed/ClarkThan/build": {
+  "ns": {
+   "median": 31206.0,
+   "min": 30970.0,
+   "max": 49453.0
+  },
+  "bytes": {
+   "median": 98920,
+   "min": 98920,
+   "max": 98921
+  },
+  "allocs": {
+   "median": 29,
+   "min": 29,
+   "max": 29
+  }
+ },
+ "mixed/ClarkThan/findall": {
+  "ns": {
+   "median": 241245.0,
+   "min": 227968.0,
+   "max": 255884.0
+  },
+  "bytes": {
+   "median": 15488,
+   "min": 15488,
+   "max": 15488
+  },
+  "allocs": {
+   "median": 236,
+   "min": 236,
+   "max": 236
+  }
+ },
+ "mixed/ClarkThan/reuse": {
+  "ns": {
+   "median": 238001.0,
+   "min": 223573.0,
+   "max": 262143.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/ClarkThan/ismatch": {
+  "ns": {
+   "median": 66306.0,
+   "min": 62059.0,
+   "max": 72347.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/ClarkThan/findall_miss": {
+  "ns": {
+   "median": 237393.0,
+   "min": 225397.0,
+   "max": 272267.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/ClarkThan/ismatch_miss": {
+  "ns": {
+   "median": 212022.0,
+   "min": 202415.0,
+   "max": 220119.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/ClarkThan/footprint": {
+  "live": {
+   "median": 43120,
+   "min": 43120,
+   "max": 48552
+  },
+  "peak": {
+   "median": 6389760,
+   "min": 6258688,
+   "max": 6504448
+  }
+ },
+ "mixed/coregx/build": {
+  "ns": {
+   "median": 975336.0,
+   "min": 923163.0,
+   "max": 1379994.0
+  },
+  "bytes": {
+   "median": 2279139,
+   "min": 2279136,
+   "max": 2279143
+  },
+  "allocs": {
+   "median": 2277,
+   "min": 2277,
+   "max": 2277
+  }
+ },
+ "mixed/coregx/findall": {
+  "ns": {
+   "median": 142836.0,
+   "min": 137606.0,
+   "max": 154661.0
+  },
+  "bytes": {
+   "median": 28992,
+   "min": 28992,
+   "max": 28992
+  },
+  "allocs": {
+   "median": 356,
+   "min": 356,
+   "max": 356
+  }
+ },
+ "mixed/coregx/ismatch": {
+  "ns": {
+   "median": 2072330.0,
+   "min": 1937591.0,
+   "max": 3543767.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/coregx/findall_miss": {
+  "ns": {
+   "median": 121658.0,
+   "min": 119491.0,
+   "max": 146549.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/coregx/ismatch_miss": {
+  "ns": {
+   "median": 5703593.0,
+   "min": 5453658.0,
+   "max": 7586297.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/coregx/footprint": {
+  "live": {
+   "median": 946024,
+   "min": 946024,
+   "max": 951344
+  },
+  "peak": {
+   "median": 8634368,
+   "min": 8519680,
+   "max": 8798208
+  }
+ },
+ "mixed/china-tjj/build": {
+  "ns": {
+   "median": 49614.0,
+   "min": 47329.0,
+   "max": 65687.0
+  },
+  "bytes": {
+   "median": 11256,
+   "min": 11256,
+   "max": 11256
+  },
+  "allocs": {
+   "median": 12,
+   "min": 12,
+   "max": 12
+  }
+ },
+ "mixed/china-tjj/findall": {
+  "ns": {
+   "median": 851856.0,
+   "min": 815488.0,
+   "max": 872488.0
+  },
+  "bytes": {
+   "median": 56416,
+   "min": 56416,
+   "max": 56417
+  },
+  "allocs": {
+   "median": 517,
+   "min": 517,
+   "max": 517
+  }
+ },
+ "mixed/china-tjj/reuse": {
+  "ns": {
+   "median": 837719.0,
+   "min": 790768.0,
+   "max": 927443.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "mixed/china-tjj/ismatch": {
+  "ns": {
+   "median": 245203.0,
+   "min": 236392.0,
+   "max": 256795.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj/findall_miss": {
+  "ns": {
+   "median": 829409.0,
+   "min": 794673.0,
+   "max": 876271.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj/ismatch_miss": {
+  "ns": {
+   "median": 819473.0,
+   "min": 793155.0,
+   "max": 976958.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj/footprint": {
+  "live": {
+   "median": 12904,
+   "min": 7568,
+   "max": 13016
+  },
+  "peak": {
+   "median": 6275072,
+   "min": 6225920,
+   "max": 6586368
+  }
+ },
+ "mixed/china-tjj-fast/build": {
+  "ns": {
+   "median": 46165.0,
+   "min": 44849.0,
+   "max": 47928.0
+  },
+  "bytes": {
+   "median": 28888,
+   "min": 28888,
+   "max": 28888
+  },
+  "allocs": {
+   "median": 28,
+   "min": 28,
+   "max": 28
+  }
+ },
+ "mixed/china-tjj-fast/findall": {
+  "ns": {
+   "median": 804550.0,
+   "min": 773277.0,
+   "max": 841186.0
+  },
+  "bytes": {
+   "median": 56416,
+   "min": 56416,
+   "max": 56416
+  },
+  "allocs": {
+   "median": 517,
+   "min": 517,
+   "max": 517
+  }
+ },
+ "mixed/china-tjj-fast/reuse": {
+  "ns": {
+   "median": 787112.0,
+   "min": 742348.0,
+   "max": 805544.0
+  },
+  "bytes": {
+   "median": 14400,
+   "min": 14400,
+   "max": 14400
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "mixed/china-tjj-fast/ismatch": {
+  "ns": {
+   "median": 235290.0,
+   "min": 221888.0,
+   "max": 239479.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj-fast/findall_miss": {
+  "ns": {
+   "median": 788630.0,
+   "min": 741341.0,
+   "max": 818956.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj-fast/ismatch_miss": {
+  "ns": {
+   "median": 785678.0,
+   "min": 744135.0,
+   "max": 834882.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/china-tjj-fast/footprint": {
+  "live": {
+   "median": 9360,
+   "min": 9360,
+   "max": 20016
+  },
+  "peak": {
+   "median": 6275072,
+   "min": 6160384,
+   "max": 6455296
+  }
+ },
+ "mixed/RRethy/build": {
+  "ns": {
+   "median": 87216.0,
+   "min": 85269.0,
+   "max": 99618.0
+  },
+  "bytes": {
+   "median": 131856,
+   "min": 131856,
+   "max": 131856
+  },
+  "allocs": {
+   "median": 2047,
+   "min": 2047,
+   "max": 2047
+  }
+ },
+ "mixed/RRethy/findall": {
+  "ns": {
+   "median": 254909.0,
+   "min": 241111.0,
+   "max": 262790.0
+  },
+  "bytes": {
+   "median": 26416,
+   "min": 26416,
+   "max": 26416
+  },
+  "allocs": {
+   "median": 830,
+   "min": 830,
+   "max": 830
+  }
+ },
+ "mixed/RRethy/findall_miss": {
+  "ns": {
+   "median": 235299.0,
+   "min": 226434.0,
+   "max": 250350.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/RRethy/footprint": {
+  "live": {
+   "median": 99296,
+   "min": 99296,
+   "max": 104616
+  },
+  "peak": {
+   "median": 6471680,
+   "min": 6307840,
+   "max": 6651904
+  }
+ },
+ "mixed/cloudflare/build": {
+  "ns": {
+   "median": 1316790.0,
+   "min": 1305951.0,
+   "max": 1363663.0
+  },
+  "bytes": {
+   "median": 9918223,
+   "min": 9918220,
+   "max": 9918230
+  },
+  "allocs": {
+   "median": 4204,
+   "min": 4204,
+   "max": 4204
+  }
+ },
+ "mixed/cloudflare/findall": {
+  "ns": {
+   "median": 182643.0,
+   "min": 173038.0,
+   "max": 292785.0
+  },
+  "bytes": {
+   "median": 6168,
+   "min": 6168,
+   "max": 6168
+  },
+  "allocs": {
+   "median": 204,
+   "min": 204,
+   "max": 204
+  }
+ },
+ "mixed/cloudflare/ismatch": {
+  "ns": {
+   "median": 51410.0,
+   "min": 49252.0,
+   "max": 54940.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/cloudflare/findall_miss": {
+  "ns": {
+   "median": 185245.0,
+   "min": 169573.0,
+   "max": 253040.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/cloudflare/ismatch_miss": {
+  "ns": {
+   "median": 182019.0,
+   "min": 173749.0,
+   "max": 186109.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/cloudflare/footprint": {
+  "live": {
+   "median": 9823432,
+   "min": 9818112,
+   "max": 9823464
+  },
+  "peak": {
+   "median": 16793600,
+   "min": 16646144,
+   "max": 17006592
+  }
+ },
+ "mixed/BobuSumisu/build": {
+  "ns": {
+   "median": 10396389.0,
+   "min": 10101817.0,
+   "max": 12113533.0
+  },
+  "bytes": {
+   "median": 4198037,
+   "min": 4197886,
+   "max": 4198117
+  },
+  "allocs": {
+   "median": 5244,
+   "min": 5243,
+   "max": 5244
+  }
+ },
+ "mixed/BobuSumisu/findall": {
+  "ns": {
+   "median": 206617.0,
+   "min": 198806.0,
+   "max": 217566.0
+  },
+  "bytes": {
+   "median": 41472,
+   "min": 41471,
+   "max": 41475
+  },
+  "allocs": {
+   "median": 1545,
+   "min": 1545,
+   "max": 1545
+  }
+ },
+ "mixed/BobuSumisu/reuse": {
+  "ns": {
+   "median": 158748.0,
+   "min": 157907.0,
+   "max": 163549.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/BobuSumisu/ismatch": {
+  "ns": {
+   "median": 57041.0,
+   "min": 55609.0,
+   "max": 59665.0
+  },
+  "bytes": {
+   "median": 6112,
+   "min": 6112,
+   "max": 6112
+  },
+  "allocs": {
+   "median": 191,
+   "min": 191,
+   "max": 191
+  }
+ },
+ "mixed/BobuSumisu/findall_miss": {
+  "ns": {
+   "median": 163934.0,
+   "min": 159129.0,
+   "max": 168939.0
+  },
+  "bytes": {
+   "median": 4803,
+   "min": 4803,
+   "max": 4803
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "mixed/BobuSumisu/ismatch_miss": {
+  "ns": {
+   "median": 157925.0,
+   "min": 150996.0,
+   "max": 162778.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/BobuSumisu/footprint": {
+  "live": {
+   "median": 1870920,
+   "min": 1870680,
+   "max": 1876128
+  },
+  "peak": {
+   "median": 11190272,
+   "min": 11042816,
+   "max": 11288576
+  }
+ },
+ "mixed/petar-nfa/build": {
+  "ns": {
+   "median": 264376.0,
+   "min": 238494.0,
+   "max": 754045.0
+  },
+  "bytes": {
+   "median": 704280,
+   "min": 702725,
+   "max": 705501
+  },
+  "allocs": {
+   "median": 5745,
+   "min": 5745,
+   "max": 5745
+  }
+ },
+ "mixed/petar-nfa/findall": {
+  "ns": {
+   "median": 818781.0,
+   "min": 789863.0,
+   "max": 1050197.0
+  },
+  "bytes": {
+   "median": 69160,
+   "min": 69160,
+   "max": 69160
+  },
+  "allocs": {
+   "median": 1363,
+   "min": 1363,
+   "max": 1363
+  }
+ },
+ "mixed/petar-nfa/reuse": {
+  "ns": {
+   "median": 808509.0,
+   "min": 784011.0,
+   "max": 972645.0
+  },
+  "bytes": {
+   "median": 40888,
+   "min": 40888,
+   "max": 40888
+  },
+  "allocs": {
+   "median": 1037,
+   "min": 1037,
+   "max": 1037
+  }
+ },
+ "mixed/petar-nfa/ismatch": {
+  "ns": {
+   "median": 265062.0,
+   "min": 250553.0,
+   "max": 634721.0
+  },
+  "bytes": {
+   "median": 28584,
+   "min": 28584,
+   "max": 28584
+  },
+  "allocs": {
+   "median": 791,
+   "min": 791,
+   "max": 791
+  }
+ },
+ "mixed/petar-nfa/findall_miss": {
+  "ns": {
+   "median": 792328.0,
+   "min": 745317.0,
+   "max": 1184316.0
+  },
+  "bytes": {
+   "median": 25600,
+   "min": 25600,
+   "max": 25600
+  },
+  "allocs": {
+   "median": 400,
+   "min": 400,
+   "max": 400
+  }
+ },
+ "mixed/petar-nfa/ismatch_miss": {
+  "ns": {
+   "median": 784527.0,
+   "min": 743951.0,
+   "max": 907858.0
+  },
+  "bytes": {
+   "median": 24000,
+   "min": 24000,
+   "max": 24000
+  },
+  "allocs": {
+   "median": 600,
+   "min": 600,
+   "max": 600
+  }
+ },
+ "mixed/petar-nfa/footprint": {
+  "live": {
+   "median": 301528,
+   "min": 301528,
+   "max": 306960
+  },
+  "peak": {
+   "median": 7061504,
+   "min": 6963200,
+   "max": 7159808
+  }
+ },
+ "mixed/petar-dfa/build": {
+  "ns": {
+   "median": 9155271.0,
+   "min": 8793639.0,
+   "max": 9472153.0
+  },
+  "bytes": {
+   "median": 10326112,
+   "min": 10319949,
+   "max": 10344562
+  },
+  "allocs": {
+   "median": 724305,
+   "min": 724304,
+   "max": 724307
+  }
+ },
+ "mixed/petar-dfa/findall": {
+  "ns": {
+   "median": 305915.0,
+   "min": 296074.0,
+   "max": 329362.0
+  },
+  "bytes": {
+   "median": 82440,
+   "min": 82440,
+   "max": 82440
+  },
+  "allocs": {
+   "median": 3023,
+   "min": 3023,
+   "max": 3023
+  }
+ },
+ "mixed/petar-dfa/reuse": {
+  "ns": {
+   "median": 293081.0,
+   "min": 286498.0,
+   "max": 315583.0
+  },
+  "bytes": {
+   "median": 54168,
+   "min": 54168,
+   "max": 54168
+  },
+  "allocs": {
+   "median": 2697,
+   "min": 2697,
+   "max": 2697
+  }
+ },
+ "mixed/petar-dfa/ismatch": {
+  "ns": {
+   "median": 98649.0,
+   "min": 97490.0,
+   "max": 102781.0
+  },
+  "bytes": {
+   "median": 33384,
+   "min": 33384,
+   "max": 33384
+  },
+  "allocs": {
+   "median": 1391,
+   "min": 1391,
+   "max": 1391
+  }
+ },
+ "mixed/petar-dfa/findall_miss": {
+  "ns": {
+   "median": 248240.0,
+   "min": 243479.0,
+   "max": 266314.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 800,
+   "min": 800,
+   "max": 800
+  }
+ },
+ "mixed/petar-dfa/ismatch_miss": {
+  "ns": {
+   "median": 245921.0,
+   "min": 241570.0,
+   "max": 263562.0
+  },
+  "bytes": {
+   "median": 28800,
+   "min": 28800,
+   "max": 28800
+  },
+  "allocs": {
+   "median": 1200,
+   "min": 1200,
+   "max": 1200
+  }
+ },
+ "mixed/petar-dfa/footprint": {
+  "live": {
+   "median": 2071280,
+   "min": 2065960,
+   "max": 2076824
+  },
+  "peak": {
+   "median": 12779520,
+   "min": 12632064,
+   "max": 12992512
+  }
+ },
+ "mixed/anknown/build": {
+  "ns": {
+   "median": 326640.0,
+   "min": 318191.0,
+   "max": 349523.0
+  },
+  "bytes": {
+   "median": 2902142,
+   "min": 2902138,
+   "max": 2902143
+  },
+  "allocs": {
+   "median": 5676,
+   "min": 5676,
+   "max": 5676
+  }
+ },
+ "mixed/anknown/findall": {
+  "ns": {
+   "median": 650787.0,
+   "min": 589659.0,
+   "max": 765338.0
+  },
+  "bytes": {
+   "median": 210536,
+   "min": 210536,
+   "max": 210537
+  },
+  "allocs": {
+   "median": 1354,
+   "min": 1354,
+   "max": 1354
+  }
+ },
+ "mixed/anknown/ismatch": {
+  "ns": {
+   "median": 314918.0,
+   "min": 287515.0,
+   "max": 336441.0
+  },
+  "bytes": {
+   "median": 186840,
+   "min": 186840,
+   "max": 186841
+  },
+  "allocs": {
+   "median": 582,
+   "min": 582,
+   "max": 582
+  }
+ },
+ "mixed/anknown/findall_miss": {
+  "ns": {
+   "median": 645869.0,
+   "min": 587793.0,
+   "max": 701744.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179201
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "mixed/anknown/ismatch_miss": {
+  "ns": {
+   "median": 631639.0,
+   "min": 581638.0,
+   "max": 687603.0
+  },
+  "bytes": {
+   "median": 179200,
+   "min": 179200,
+   "max": 179201
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "mixed/anknown/footprint": {
+  "live": {
+   "median": 1901480,
+   "min": 1901480,
+   "max": 1906800
+  },
+  "peak": {
+   "median": 8863744,
+   "min": 8798208,
+   "max": 8962048
+  }
+ },
+ "mixed/gansidui/build": {
+  "ns": {
+   "median": 132674.0,
+   "min": 125374.0,
+   "max": 140351.0
+  },
+  "bytes": {
+   "median": 215304,
+   "min": 215304,
+   "max": 215305
+  },
+  "allocs": {
+   "median": 3351,
+   "min": 3351,
+   "max": 3351
+  }
+ },
+ "mixed/gansidui/findall": {
+  "ns": {
+   "median": 984143.0,
+   "min": 875697.0,
+   "max": 1207614.0
+  },
+  "bytes": {
+   "median": 16224,
+   "min": 16224,
+   "max": 16224
+  },
+  "allocs": {
+   "median": 830,
+   "min": 830,
+   "max": 830
+  }
+ },
+ "mixed/gansidui/findall_miss": {
+  "ns": {
+   "median": 974642.0,
+   "min": 866322.0,
+   "max": 1046492.0
+  },
+  "bytes": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "allocs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  }
+ },
+ "mixed/gansidui/footprint": {
+  "live": {
+   "median": 167704,
+   "min": 167704,
+   "max": 167720
+  },
+  "peak": {
+   "median": 6340608,
+   "min": 6275072,
+   "max": 6471680
+  }
+ },
+ "mixed/iohub/build": {
+  "ns": {
+   "median": 144248.0,
+   "min": 139615.0,
+   "max": 175134.0
+  },
+  "bytes": {
+   "median": 290585,
+   "min": 290584,
+   "max": 290586
+  },
+  "allocs": {
+   "median": 5217,
+   "min": 5217,
+   "max": 5217
+  }
+ },
+ "mixed/iohub/findall": {
+  "ns": {
+   "median": 335199.0,
+   "min": 319414.0,
+   "max": 472431.0
+  },
+  "bytes": {
+   "median": 34365,
+   "min": 34013,
+   "max": 34390
+  },
+  "allocs": {
+   "median": 837,
+   "min": 837,
+   "max": 837
+  }
+ },
+ "mixed/iohub/findall_miss": {
+  "ns": {
+   "median": 322563.0,
+   "min": 302223.0,
+   "max": 449781.0
+  },
+  "bytes": {
+   "median": 3553,
+   "min": 3206,
+   "max": 3566
+  },
+  "allocs": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  }
+ },
+ "mixed/iohub/footprint": {
+  "live": {
+   "median": 103088,
+   "min": 97768,
+   "max": 103200
+  },
+  "peak": {
+   "median": 6520832,
+   "min": 6422528,
+   "max": 6750208
+  }
+ }
+}
