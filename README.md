@@ -10,8 +10,8 @@ Find every occurrence of thousands of keywords in a single pass over the text, u
 ## Why this library
 
 - **Built for Chinese, English and mixed text**: no tokenizer or separators needed, patterns such as `卡拉OK` just work, with positions in bytes or characters
-- **Fastest to build** of the 10 Go implementations we measured, on all five datasets: 50,000 words in 19 ms
-- **Compact**: 7.4 MB for 50,000 words, compiled into flat, cache-friendly arrays
+- **Fastest to build** of the 10 Go implementations we measured, on all five datasets: 50,000 words in 20 ms
+- **Compact**: 6.3 MB for 50,000 words, compiled into flat, cache-friendly arrays
 - **Zero-allocation search**: `Match` and `Walk` never allocate, and `SearchAppend` / `SearchIndexedAppend` reuse your buffer
 - **Well tested**: 100% statement coverage, checked against a brute-force search on random input
 - **Pure Go**, standard library only, MIT licensed
@@ -22,13 +22,13 @@ Find every occurrence of thousands of keywords in a single pass over the text, u
 
 | | This library | [coregx](https://github.com/coregx/ahocorasick) | [china-tjj](https://github.com/china-tjj/ahocorasick) | [RRethy](https://github.com/RRethy/ahocorasick) |
 |---|---|---|---|---|
-| Build, 50,000 words | **18.6 ms** | 147 ms | 34.7 ms | 35.9 ms |
-| Memory held, 50,000 words | 7.4 MB | 40.8 MB | **3.8 MB** | 15.2 MB |
-| Find all, Chinese text | **190 µs** | 213 µs | 922 µs | 360 µs |
-| Find all, mixed Chinese and English | 241 µs | **143 µs** | 852 µs | 255 µs |
-| Find all, 50,000 English words | 11 ms | **4.8 ms** | 16.2 ms | 5.2 ms |
-| Any match? Chinese text, none found | **185 µs** | 1.74 ms | 906 µs | no such method |
-| Any match? Mixed text, none found | **212 µs** | 5.7 ms | 820 µs | no such method |
+| Build, 50,000 words | **19.6 ms** | 148 ms | 33.7 ms | 35.1 ms |
+| Memory held, 50,000 words | 6.3 MB | 40.8 MB | **3.8 MB** | 15.2 MB |
+| Find all, Chinese text | **167 µs** | 223 µs | 914 µs | 362 µs |
+| Find all, mixed Chinese and English | 222 µs | **144 µs** | 852 µs | 261 µs |
+| Find all, 50,000 English words | 10.9 ms | **3.2 ms** | 15.5 ms | 5.0 ms |
+| Any match? Chinese text, none found | **170 µs** | 1.72 ms | 891 µs | no such method |
+| Any match? Mixed text, none found | **197 µs** | 5.8 ms | 837 µs | no such method |
 | Find all without allocating | **yes** | no | no | no |
 | Match positions | bytes or characters | bytes | bytes | bytes |
 | Minimum Go version | 1.19 | 1.25 | 1.21 | 1.19 |
@@ -41,10 +41,10 @@ Apple M3, Go 1.26, medians of 7 runs; Chinese and mixed texts are 200 lines of a
 
 | From | What you gain | What you give up |
 |---|---|---|
-| [cloudflare](https://github.com/cloudflare/ahocorasick) | Every occurrence and its position, not just which words occur; 50,000 words take 7.4 MB instead of 1.77 GB | Pattern numbers, some speed on small English dictionaries and mixed text |
+| [cloudflare](https://github.com/cloudflare/ahocorasick) | Every occurrence and its position, not just which words occur; 50,000 words take 6.3 MB instead of 1.77 GB | Pattern numbers, some speed on small English dictionaries and mixed text |
 | [anknown](https://github.com/anknown/ahocorasick) | Takes `string` directly instead of `[]rune`; about 2× faster search overall, 4× faster build at 50,000 words | Exact-match lookup |
-| [petar-dambovaliev](https://github.com/petar-dambovaliev/aho-corasick) | 2–3× faster search overall and at least 5× faster build at 50,000 words | Replacement, case-insensitive, whole-word and non-overlapping matching |
-| [BobuSumisu](https://github.com/BobuSumisu/aho-corasick) | 50,000 words build in 19 ms instead of 3.7 s, and take 7.4 MB instead of 299 MB | Pattern numbers, saving to a file, some speed on small dictionaries and mixed text |
+| [petar-dambovaliev](https://github.com/petar-dambovaliev/aho-corasick) | 2–4× faster search overall and at least 5× faster build at 50,000 words | Replacement, case-insensitive, whole-word and non-overlapping matching |
+| [BobuSumisu](https://github.com/BobuSumisu/aho-corasick) | 50,000 words build in 20 ms instead of 3.6 s, and take 6.3 MB instead of 299 MB | Pattern numbers, saving to a file, some speed on small dictionaries and mixed text |
 | [gansidui](https://github.com/gansidui/ahocorasick) | Start positions, a yes/no check, buffer reuse, 2–4× faster search | Pattern numbers |
 | [iohub](https://github.com/iohub/ahocorasick) | MIT instead of GPL-2.0, installs with a plain `go get` | Values attached to patterns, some speed on large English dictionaries |
 
