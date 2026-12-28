@@ -1,6 +1,11 @@
 // Package ahocorasick provides the golang implementation of the Aho Corasick multiple pattern match algorithm
 package ahocorasick
 
+import (
+	"strings"
+	"unicode/utf8"
+)
+
 // A Matcher finds all occurrences of a set of patterns.
 // Once built it is read-only while searching, so concurrent searches are safe.
 //
@@ -15,6 +20,13 @@ type Matcher struct {
 // and length of matched pattern string. Both count characters, not bytes.
 type Hit struct {
 	Start, Len int
+}
+
+// A Match is one occurrence of a pattern, as reported by Walk.
+// Start and End are byte offsets, unlike those of a Hit: text[Start:End] is the matched text.
+type Match struct {
+	Pattern    string
+	Start, End int
 }
 
 func NewMatcher() *Matcher {
@@ -107,6 +119,46 @@ func (m *Matcher) SearchAppend(s string, buf []string) []string {
 // Search return the matched pattern strings. See SearchAppend about keeping them.
 func (m *Matcher) Search(s string) []string {
 	return m.SearchAppend(s, nil)
+}
+
+// Walk calls fn for every match in s, in the order of Search, until fn returns false.
+// It does not allocate. If fn adds patterns and rebuilds m, that affects later searches only.
+//
+// Match.Pattern shares memory with all patterns of the matcher, see SearchAppend. It equals
+// s[Start:End] unless that contains invalid UTF-8, which reads as U+FFFD in a pattern.
+func (m *Matcher) Walk(s string, fn func(Match) bool) {
+	m.check()
+	t := *m.trie // a copy, so that fn can add patterns and rebuild
+	var state uint32
+	for i, c := range s {
+		state = t.step(state, c)
+		n := t.nodes[state].hit
+		if n == 0 {
+			continue
+		}
+		_, width := utf8.DecodeRuneInString(s[i:])
+		end := i + width
+		for ; n != 0; n = t.nodes[t.nodes[n].fail].hit {
+			out := t.outputs[t.nodes[n].pat-1]
+			if !fn(Match{Pattern: out.text, Start: matchStart(s[:end], out), End: end}) {
+				return
+			}
+		}
+	}
+}
+
+// matchStart returns the byte offset in s at which out starts, given that s ends with it.
+func matchStart(s string, out output) int {
+	if strings.HasSuffix(s, out.text) {
+		return len(s) - len(out.text)
+	}
+	// An invalid byte matched U+FFFD, which is longer. Count characters instead.
+	start := len(s)
+	for i := 0; i < out.runes; i++ {
+		_, width := utf8.DecodeLastRuneInString(s[:start])
+		start -= width
+	}
+	return start
 }
 
 // Match return true if does matched

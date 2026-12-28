@@ -11,7 +11,7 @@
 - **内存最省的是 china-tjj，本库大体排第二**（wide 上与 RRethy 接近）。5 万词常驻 3.8 MB，本库 7.4 MB，RRethy 15.2 MB，coregx 40.8 MB；构建时的进程峰值依次是 12.5、21.3、55.5、150 MB。
 - **构建最快的是本库**，五组数据都是。其次是 china-tjj，总体耗时约为本库的 1.5 倍，small 上只差约 20%；其他库是 3 倍以上。china-tjj 搜索也较慢，取回命中的总体耗时约为本库的 2.7 倍。
 - **判断是否命中，本库、cloudflare 和 BobuSumisu 总体领先**，彼此差距不大。coregx 差异很大：5 万英文词时约为本库的 0.3–0.5 倍，中文上约为 9 倍，中英混合文本上约为 30 倍。
-- **能做到搜索零分配并取回全部命中的，只有本库的 `Append` 系列、BobuSumisu 的 `Walk`**。
+- **能做到搜索零分配并取回全部命中的，只有本库的 `Walk` 和 `Append` 系列、BobuSumisu 的 `Walk`**。
 
 ### 怎么选
 
@@ -27,7 +27,7 @@
 
 | 库 | 取回全部重叠命中 | 位置单位 | 是否命中 | 复用缓冲区 | 并发搜索 | 许可证 |
 |---|---|---|---|---|---|---|
-| 本库 | `SearchIndexed`、`Search` | 字符 | `Match` | `SearchAppend`、`SearchIndexedAppend` | 安全 | MIT |
+| 本库 | `Walk`、`SearchIndexed`、`Search` | `Walk` 为字节，`SearchIndexed` 为字符 | `Match` | `Walk` 回调、`SearchAppend`、`SearchIndexedAppend` | 安全 | MIT |
 | [coregx](https://github.com/coregx/ahocorasick) | `FindAllOverlapping` | 字节 | `IsMatch` | 无 | 安全 | MIT |
 | [china-tjj](https://github.com/china-tjj/ahocorasick) | `MatchAll` | 字节 | `MatchFirst` | `MatchIter` 回调，每次搜索有少量分配 | 安全 | MIT |
 | [RRethy](https://github.com/RRethy/ahocorasick) | `FindAllString`、`FindAllByteSlice` | 字节 | 无 | 无 | 安全 | MIT |
@@ -115,7 +115,7 @@ Apple M3、24 GB 内存、macOS、Go 1.26.8。每个库、每组数据各用独�
 - **anknown 的耗时包含 `string` 转 `[]rune`**，因为它只收 `[]rune`。其他库要的 `[]byte` 事先转好，不计时。
 - petar-dambovaliev 测了默认的 NFA 和 `DFA: true` 两种；china-tjj 测了默认配置，以及同时开启 `WithOutputLink` 和 `WithFastBuild` 的 china-tjj-fast。
 - coregx 在中文和中英混合文本上判断是否命中较慢，应是预过滤造成的：每次回到初始状态，它都要逐个查找所有可能的首字节，首字节越多、命中越频繁就越慢。v0.3.1 的 `SetPrefilter(false)` 没有效果，代码里没有读取这个选项。
-- “省分配”指本库的 `SearchIndexedAppend`、BobuSumisu 的 `Walk`、petar-dambovaliev 和 china-tjj 只迭代不收集；其他库没有这类接口。
+- “省分配”指本库的 `SearchIndexedAppend`（没有另测本库的 `Walk`）、BobuSumisu 的 `Walk`、petar-dambovaliev 和 china-tjj 只迭代不收集；其他库没有这类接口。
 
 ## 详细数据
 

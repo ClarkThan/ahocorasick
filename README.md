@@ -9,10 +9,10 @@ Find every occurrence of thousands of keywords in a single pass over the text, u
 
 ## Why this library
 
-- **Built for Chinese, English and mixed text**: no tokenizer or separators needed, patterns such as `卡拉OK` just work, and positions count characters
+- **Built for Chinese, English and mixed text**: no tokenizer or separators needed, patterns such as `卡拉OK` just work, with positions in bytes or characters
 - **Fastest to build** of the 10 Go implementations we measured, on all five datasets: 50,000 words in 19 ms
 - **Compact**: 7.4 MB for 50,000 words, compiled into flat, cache-friendly arrays
-- **Zero-allocation search**: `Match` never allocates, and `SearchAppend` / `SearchIndexedAppend` reuse your buffer
+- **Zero-allocation search**: `Match` and `Walk` never allocate, and `SearchAppend` / `SearchIndexedAppend` reuse your buffer
 - **Well tested**: 100% statement coverage, checked against a brute-force search on random input
 - **Pure Go**, standard library only, MIT licensed
 
@@ -30,7 +30,7 @@ Find every occurrence of thousands of keywords in a single pass over the text, u
 | Any match? Chinese text, none found | **185 µs** | 1.74 ms | 906 µs | no such method |
 | Any match? Mixed text, none found | **212 µs** | 5.7 ms | 820 µs | no such method |
 | Find all without allocating | **yes** | no | no | no |
-| Match positions | characters | bytes | bytes | bytes |
+| Match positions | bytes or characters | bytes | bytes | bytes |
 | Minimum Go version | 1.19 | 1.25 | 1.21 | 1.19 |
 
 Apple M3, Go 1.26, medians of 7 runs; Chinese and mixed texts are 200 lines of about 200 characters. Differences under 20% are within noise.
@@ -48,7 +48,7 @@ Apple M3, Go 1.26, medians of 7 runs; Chinese and mixed texts are 200 lines of a
 | [gansidui](https://github.com/gansidui/ahocorasick) | Start positions, a yes/no check, buffer reuse, 2–4× faster search | Pattern numbers |
 | [iohub](https://github.com/iohub/ahocorasick) | MIT instead of GPL-2.0, installs with a plain `go get` | Values attached to patterns, some speed on large English dictionaries |
 
-All of these report byte offsets except anknown (characters) and cloudflare (none); this library counts characters. Search speeds are overall figures across five datasets. All 10 libraries, the method, the correctness tests and the raw data are in [benchmarks](benchmarks/README.md) (in Chinese).
+Search speeds are overall figures across five datasets. All 10 libraries, the method, the correctness tests and the raw data are in [benchmarks](benchmarks/README.md) (in Chinese).
 
 ## Install
 
@@ -70,25 +70,29 @@ import (
 
 func main() {
     m := ahocorasick.NewMatcher()
-    m.BuildWithPatterns([]string{"she", "he", "hers"})
-
-    // Search returns matched pattern strings
-    fmt.Println(m.Search("shers"))
-    // Output: [she he hers]
-
-    // SearchIndexed returns start positions and lengths
-    fmt.Println(m.SearchIndexed("shers"))
-    // Output: [{0 3} {1 2} {1 4}]
-
-    // Match checks whether any pattern exists
-    fmt.Println(m.Match("shers"))  // true
-    fmt.Println(m.Match("foo"))    // false
-
-    // Chinese, English and mixed patterns work together
-    m = ahocorasick.NewMatcher()
     m.BuildWithPatterns([]string{"卡拉OK", "OK", "优惠", "iPhone"})
-    fmt.Println(m.Search("周末卡拉OK，iPhone限时优惠"))
-    // Output: [卡拉OK OK iPhone 优惠]
+
+    text := "周末卡拉OK，iPhone限时优惠"
+
+    // Walk reports which pattern matched and where, in bytes: text[Start:End]
+    m.Walk(text, func(match ahocorasick.Match) bool {
+        fmt.Println(match.Pattern, match.Start, match.End)
+        return true // return false to stop early
+    })
+    // Output:
+    // 卡拉OK 6 14
+    // OK 12 14
+    // iPhone 17 23
+    // 优惠 29 35
+
+    // Match checks whether any pattern occurs
+    fmt.Println(m.Match(text)) // true
+
+    // Search returns the matched patterns
+    fmt.Println(m.Search(text)) // [卡拉OK OK iPhone 优惠]
+
+    // SearchIndexed returns start and length, in characters
+    fmt.Println(m.SearchIndexed(text)) // [{2 4} {4 2} {7 6} {15 2}]
 }
 ```
 
@@ -104,7 +108,8 @@ m.Build()                             // compile the automaton
 
 m.BuildWithPatterns([]string{...})    // or add + build in one call
 
-m.Search(text)                        // search (must Build first)
+m.Walk(text, fn)                      // search (must Build first)
+m.Search(text)
 m.SearchIndexed(text)
 m.Match(text)
 ```
@@ -117,6 +122,7 @@ m.Match(text)
 | `AddPattern(pattern)` | — | Add a pattern; sets `ready = false` |
 | `Build()` | — | Compile the automaton after adding patterns |
 | `BuildWithPatterns(patterns)` | — | Convenience: `AddPattern` + `Build` |
+| `Walk(s, fn)` | — | Call `fn(Match{Pattern, Start, End})` for each match until it returns false |
 | `Search(s)` | `[]string` | Return matched pattern strings |
 | `SearchIndexed(s)` | `[]Hit` | Return `Hit{Start, Len}` for each match |
 | `Match(s)` | `bool` | Return true if any pattern matches |
@@ -125,7 +131,9 @@ m.Match(text)
 
 ### Notes
 
+- `Match.Start` and `Match.End` are **byte offsets**, so `text[match.Start:match.End]` is the matched text.
 - `Hit.Start` and `Hit.Len` count **characters (runes), not bytes**. For non-ASCII text, slice `[]rune(text)` rather than the string itself.
+- Matched patterns share memory with all patterns of the matcher. Use `strings.Clone` to keep a few of them after the matcher is gone.
 - Searching before `Build()`, or after `AddPattern` without a new `Build()`, panics.
 - Once built, a `Matcher` can be searched from many goroutines at once. `AddPattern`, `Build` and `BuildWithPatterns` must not run concurrently with a search.
 - Copies of a `Matcher` share one set of patterns.

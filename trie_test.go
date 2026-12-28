@@ -46,6 +46,9 @@ func assertSame(t *testing.T, m *Matcher, patterns []string, text string) {
 	if got := m.Match(text); got != (len(hits) > 0) {
 		t.Fatalf("Match(%q) with %q = %v", text, patterns, got)
 	}
+	if got, want := walkAll(m, text), byteMatches(words, hits, text); !reflect.DeepEqual(got, want) {
+		t.Fatalf("Walk(%q) with %q\n got %q\nwant %q", text, patterns, got, want)
+	}
 }
 
 func randomWord(rng *rand.Rand, alphabet []string, maxLen int) string {
