@@ -102,6 +102,33 @@ func main() {
 }
 ```
 
+### Masking Sensitive Words
+
+`SearchIndexed` returns positions in characters, so each character can be replaced with one `*`, even where matches overlap:
+
+```go
+// Patterns must be in lower case; upper and lower case in text are treated alike.
+func mask(m *ahocorasick.Matcher, text string) string {
+    hits := m.SearchIndexed(strings.ToLower(text))
+    if len(hits) == 0 {
+        return text
+    }
+    masked := []rune(text)
+    for _, hit := range hits {
+        for i := hit.Start; i < hit.Start+hit.Len; i++ {
+            masked[i] = '*'
+        }
+    }
+    return string(masked)
+}
+
+m := ahocorasick.NewMatcher()
+m.BuildWithPatterns([]string{"加微信", "微信号", "免费vip", "spam"})
+
+fmt.Println(mask(m, "加微信号领免费VIP，不是Spam"))
+// ****领*****，不是****
+```
+
 ## API
 
 ### Lifecycle
