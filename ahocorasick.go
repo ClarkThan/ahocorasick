@@ -1,4 +1,8 @@
-// Package ahocorasick provides the golang implementation of the Aho Corasick multiple pattern match algorithm
+// Package ahocorasick finds every occurrence of many patterns in a single pass over a text,
+// using the Aho-Corasick algorithm.
+//
+// Add patterns to a Matcher, build it once, then search any number of texts. Matching works on
+// characters, so Chinese, English and mixed text need no special handling.
 package ahocorasick
 
 import (
@@ -16,8 +20,8 @@ type Matcher struct {
 	ready bool // indicating build is completed
 }
 
-// A Hit records matched pattern string's start index in the searched string,
-// and length of matched pattern string. Both count characters, not bytes.
+// A Hit is the position of one occurrence of a pattern, as reported by SearchIndexed.
+// Start and Len count characters, not bytes.
 type Hit struct {
 	Start, Len int
 }
@@ -29,6 +33,7 @@ type Match struct {
 	Start, End int
 }
 
+// NewMatcher returns a Matcher without patterns. Add patterns and build it before searching.
 func NewMatcher() *Matcher {
 	return &Matcher{trie: &trie{}}
 }
@@ -41,18 +46,21 @@ func (m *Matcher) patterns() *trie {
 	return m.trie
 }
 
+// AddPattern adds a pattern; an empty one is ignored. Call Build before searching, even if m
+// was built before.
 func (m *Matcher) AddPattern(pat string) {
 	m.patterns().add(pat)
 	m.ready = false
 }
 
-// Build compiles the trie into the compact automaton used for searching
+// Build prepares m for searching. Searching panics if m has not been built since the last
+// AddPattern.
 func (m *Matcher) Build() {
 	m.patterns().build()
 	m.ready = true
 }
 
-// BuildWithPatterns adds all patterns and builds
+// BuildWithPatterns adds patterns to those already in m, then calls Build.
 func (m *Matcher) BuildWithPatterns(patterns []string) {
 	t := m.patterns()
 	for i := range patterns {
@@ -67,7 +75,7 @@ func (m *Matcher) check() {
 	}
 }
 
-// SearchIndexedAppend appends Hits (start index + length) to buf and returns the extended slice.
+// SearchIndexedAppend appends the position of every match in s to buf and returns the extended slice.
 // The caller can reuse buf across calls by resetting it to zero length while keeping its capacity:
 //
 //	buf := make([]Hit, 0, 64)
@@ -95,12 +103,12 @@ func (m *Matcher) SearchIndexedAppend(s string, buf []Hit) []Hit {
 	return buf
 }
 
-// SearchIndexed return start index in the searched string and length of the matched pattern strings
+// SearchIndexed returns the position of every match in s, counted in characters.
 func (m *Matcher) SearchIndexed(s string) []Hit {
 	return m.SearchIndexedAppend(s, nil)
 }
 
-// SearchAppend appends matched pattern strings to buf and returns the extended slice.
+// SearchAppend appends the pattern of every match in s to buf and returns the extended slice.
 // The caller can reuse buf across calls by resetting it to zero length while keeping its capacity:
 //
 //	buf := m.SearchAppend("some text", buf[:0])
@@ -124,7 +132,8 @@ func (m *Matcher) SearchAppend(s string, buf []string) []string {
 	return buf
 }
 
-// Search return the matched pattern strings. See SearchAppend about keeping them.
+// Search returns the pattern of every match in s. A pattern that occurs twice is returned twice.
+// See SearchAppend about keeping the returned strings.
 func (m *Matcher) Search(s string) []string {
 	return m.SearchAppend(s, nil)
 }
@@ -173,7 +182,7 @@ func matchStart(s string, out output) int {
 	return start
 }
 
-// Match return true if does matched
+// Match reports whether any pattern occurs in s. It stops at the first match.
 func (m *Matcher) Match(s string) bool {
 	m.check()
 	t := m.trie
