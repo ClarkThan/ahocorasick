@@ -1,9 +1,12 @@
 # Aho-Corasick for Go
 
+English | [简体中文](README.zh-CN.md)
+
 **High-performance multi-pattern string matching for Chinese, English and mixed text. Compact, zero dependencies, zero-allocation search.**
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/ClarkThan/ahocorasick.svg)](https://pkg.go.dev/github.com/ClarkThan/ahocorasick)
-[![Go Report Card](https://goreportcard.com/badge/github.com/ClarkThan/ahocorasick)](https://goreportcard.com/report/github.com/ClarkThan/ahocorasick)
+[![Go](https://github.com/ClarkThan/ahocorasick/actions/workflows/go.yml/badge.svg?branch=main)](https://github.com/ClarkThan/ahocorasick/actions/workflows/go.yml)
+[![codecov](https://codecov.io/gh/ClarkThan/ahocorasick/branch/main/graph/badge.svg)](https://codecov.io/gh/ClarkThan/ahocorasick)
 
 Find every occurrence of thousands of keywords in a single pass over the text, using the [Aho-Corasick](https://en.wikipedia.org/wiki/Aho%E2%80%93Corasick_algorithm) algorithm. Build once, search many times, from as many goroutines as you like.
 
@@ -14,11 +17,14 @@ Find every occurrence of thousands of keywords in a single pass over the text, u
 - **Compact**: 6.3 MB for 50,000 words, compiled into flat, cache-friendly arrays
 - **Zero-allocation search**: `Match` and `Walk` never allocate, and `SearchAppend` / `SearchIndexedAppend` reuse your buffer
 - **Well tested**: 100% statement coverage, checked against a brute-force search on random input
+- **Proven algorithm**: a simplified version of it is proved correct in Lean 4, see [Correctness](#correctness)
 - **Pure Go**, standard library only, MIT licensed
 
 **Good for**: sensitive-word filtering and content moderation, keyword extraction and tagging, log scanning, dictionary lookup.
 
 ## How it compares
+
+The three libraries that come closest: coregx finds all matches fastest overall, china-tjj needs the least memory, and RRethy is closest to this library in overall search speed. The other six are in [the next table](#coming-from-another-library).
 
 | | This library | [coregx](https://github.com/coregx/ahocorasick) | [china-tjj](https://github.com/china-tjj/ahocorasick) | [RRethy](https://github.com/RRethy/ahocorasick) |
 |---|---|---|---|---|
@@ -48,7 +54,7 @@ Apple M3, Go 1.26, medians of 7 runs; Chinese and mixed texts are 200 lines of a
 | [gansidui](https://github.com/gansidui/ahocorasick) | Start positions, a yes/no check, buffer reuse, 2–4× faster search | Pattern numbers |
 | [iohub](https://github.com/iohub/ahocorasick) | MIT instead of GPL-2.0, installs with a plain `go get` | Values attached to patterns, some speed on large English dictionaries |
 
-Search speeds are overall figures across five datasets. All 10 libraries, the method, the correctness tests and the raw data are in [benchmarks](benchmarks/README.md) (in Chinese).
+Search speeds are overall figures across five datasets. All 10 libraries, the method, the correctness tests and the raw data are in [benchmarks](benchmarks/README.md).
 
 ## Install
 
@@ -119,7 +125,7 @@ m.Match(text)
 | Method | Returns | Description |
 |---|---|---|
 | `NewMatcher()` | `*Matcher` | Create a new matcher |
-| `AddPattern(pattern)` | — | Add a pattern; sets `ready = false` |
+| `AddPattern(pattern)` | — | Add a pattern; call `Build` again before searching |
 | `Build()` | — | Compile the automaton after adding patterns |
 | `BuildWithPatterns(patterns)` | — | Convenience: `AddPattern` + `Build` |
 | `Walk(s, fn)` | — | Call `fn(Match{Pattern, Start, End})` for each match until it returns false |
@@ -158,9 +164,15 @@ for _, t := range texts {
 
 Same pattern applies to `SearchIndexedAppend` with `[]Hit`.
 
+## Correctness
+
+A [Lean 4 proof](https://github.com/ClarkThan/blood-ahocorasick/blob/main/lean/AhoCorasick.lean) shows that a simplified version of the algorithm is correct for every dictionary and every text: it reports a pattern at a position if and only if the pattern occurs there, and reports each occurrence once.
+
+The proof covers the algorithm, not the Go code. Compact arrays, UTF-8 decoding and integer overflow are outside its scope; tests cover the Go code instead. In addition, the program compiled from the proof and v0.3.0 produced identical output for 44 inputs with about 160,000 matches, for both `Search` and `Walk`.
+
 ## Performance since v0.1.2
 
-All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs, shown as v0.1.2 → v0.2.0; run them with `go test -bench . -benchmem`.
+All benchmarks on Apple M3, Go 1.26, with 10 patterns (single call: ~190 char text). Medians of 5 runs, shown as v0.1.2 → v0.2.0; run them with `go test -bench . -benchmem`. In v0.3.0 these benchmarks take another 11–16% less time.
 
 | Scenario | Time (ns/op) | Speedup | Memory (B/op) | Allocs/op |
 |---|---|---|---|---|

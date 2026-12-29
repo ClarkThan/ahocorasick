@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""把 run.py 的结果整理成 Markdown 表格。用法: summarize.py RESULTS.json"""
+"""把 run.py 的结果整理成 Markdown 表格。用法: summarize.py RESULTS.json [en]，加 en 输出英文"""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import math
 import pathlib
@@ -9,9 +11,24 @@ import sys
 
 from run import DATASETS, ENGINES
 
-WORKS = [("build", "构建"), ("findall", "取回全部命中"), ("reuse", "取回全部命中，最省分配的接口"),
-         ("ismatch", "是否命中（文本有命中）"), ("findall_miss", "取回全部命中（文本无命中）"),
-         ("ismatch_miss", "是否命中（文本无命中）")]
+WORKS = [("build", "构建"), ("findall", "找出所有匹配"), ("reuse", "找出所有匹配，最省分配的接口"),
+         ("ismatch", "判断有无匹配（文本有匹配）"), ("findall_miss", "找出所有匹配（文本无匹配）"),
+         ("ismatch_miss", "判断有无匹配（文本无匹配）")]
+
+
+# 按顺序替换：先换以 “ |” 结尾的表头，再换标题
+ENGLISH = [
+    ("找出所有匹配（省分配） |", "Find all, fewest allocations |"), ("找出所有匹配（文本无匹配） |", "Find all, no matches |"),
+    ("找出所有匹配 |", "Find all |"), ("判断有无匹配（文本无匹配） |", "Any match?, no matches |"), ("判断有无匹配 |", "Any match? |"),
+    ("找出所有匹配，最省分配的接口", "Find all matches, with the method that allocates least"),
+    ("找出所有匹配（文本无匹配）", "Find all matches (text without matches)"), ("找出所有匹配", "Find all matches"),
+    ("判断有无匹配（文本有匹配）", "Any match? (text with matches)"), ("判断有无匹配（文本无匹配）", "Any match? (text without matches)"),
+    ("相对耗时，按 7 轮中位数", "Relative time, medians of 7 runs"), ("相对耗时，按 7 轮最小值", "Relative time, minimums of 7 runs"),
+    ("构建后常驻堆内存", "Heap memory held after building"), ("构建时进程峰值内存", "Peak memory of the process while building"),
+    ("构建", "Build"), ("| 库 |", "| Library |"), (" 次", " allocs"),
+    ("各项耗时的（最大 − 最小）/ 中位数：中位", "(max − min) / median of each time: median"), ("九成在", "90% are within"),
+    (" 以内", ""), ("，", ", "),
+]
 
 
 def duration(ns: float) -> str:
@@ -39,7 +56,7 @@ def table(title: str, cell) -> None:
 
 
 def ratios(data: dict, stat: str, title: str) -> None:
-    heads = ["构建", "取回命中", "取回命中（省分配）", "是否命中", "取回命中（无命中）", "是否命中（无命中）"]
+    heads = ["构建", "找出所有匹配", "找出所有匹配（省分配）", "判断有无匹配", "找出所有匹配（文本无匹配）", "判断有无匹配（文本无匹配）"]
     print(f"\n#### {title}\n\n| 库 | {' | '.join(heads)} |\n|---|{'---|' * len(heads)}")
     for engine in ENGINES:
         row = []
@@ -75,4 +92,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[2:] == ["en"]:
+        with contextlib.redirect_stdout(io.StringIO()) as captured:
+            main()
+        text = captured.getvalue()
+        for chinese, english in ENGLISH:
+            text = text.replace(chinese, english)
+        print(text, end="")
+    else:
+        main()
