@@ -104,6 +104,33 @@ func main() {
 }
 ```
 
+### 敏感词打码
+
+`SearchIndexed` 返回的位置按字符算，所以可以把每个字换成一个 `*`，敏感词互相重叠时也不会出错：
+
+```go
+// 模式串要用小写；文本不区分大小写
+func mask(m *ahocorasick.Matcher, text string) string {
+    hits := m.SearchIndexed(strings.ToLower(text))
+    if len(hits) == 0 {
+        return text
+    }
+    masked := []rune(text)
+    for _, hit := range hits {
+        for i := hit.Start; i < hit.Start+hit.Len; i++ {
+            masked[i] = '*'
+        }
+    }
+    return string(masked)
+}
+
+m := ahocorasick.NewMatcher()
+m.BuildWithPatterns([]string{"加微信", "微信号", "免费vip", "spam"})
+
+fmt.Println(mask(m, "加微信号领免费VIP，不是Spam"))
+// ****领*****，不是****
+```
+
 ## 接口
 
 ### 使用流程
