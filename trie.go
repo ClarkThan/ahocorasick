@@ -8,14 +8,13 @@ import (
 )
 
 const (
-	pageBits = 8 // the root table is split into pages of 256 characters
+	pageBits = 6 // the root table is split into pages of 64 characters
 	pageSize = 1 << pageBits
 
 	linearLimit = 8  // nodes with at most this many children are scanned linearly
 	wideLimit   = 64 // nodes with more children than this are looked up in a hash table
 
-	hashFactor  = 0x9E3779B97F4A7C15 // 2^64 / golden ratio, for multiplicative hashing
-	insertLimit = 16                 // sibling groups up to this size use insertion sort
+	hashFactor = 0x9E3779B97F4A7C15 // 2^64 / golden ratio, for multiplicative hashing
 )
 
 // Node is one state of the compiled automaton. Nodes are numbered in BFS order with
@@ -25,53 +24,24 @@ const (
 type Node struct {
 	first uint32 // first child
 	fail  uint32 // longest proper suffix that is also in the trie
-	hit   uint32 // nearest node on the fail chain, starting here, that ends a pattern
-	pat   uint32 // 1-based index into outputs, 0 if no pattern ends here
+	hit   uint32 // 1-based index into outputs of the longest pattern that ends here, 0 if none
+	char  rune   // character that leads here from the parent
 }
 
 type output struct {
 	text  string
-	runes int
+	runes uint32
+	next  uint32 // like Node.hit, for the next shorter pattern that ends here
 }
 
-// builder is the mutable trie used while patterns are being added.
-// The slices are indexed by node, in insertion order.
+// builder collects patterns until the next build. It keeps duplicates, and the strings are the
+// caller's own: compile sorts out the former and copies the latter.
 type builder struct {
-	kids    map[uint64]uint32 // edgeKey(parent, char) -> child
-	parents []uint32
-	labels  []rune
-	pats    []uint32
+	pats []string
 }
 
 func edgeKey(parent uint32, c rune) uint64 {
 	return uint64(parent)<<32 | uint64(uint32(c))
-}
-
-func newBuilder() *builder {
-	return &builder{
-		kids:    make(map[uint64]uint32),
-		parents: []uint32{0},
-		labels:  []rune{0},
-		pats:    []uint32{0},
-	}
-}
-
-// add walks the pattern into the trie and returns its last node and its length in characters.
-func (b *builder) add(pat string) (node uint32, runes int) {
-	for _, c := range pat {
-		key := edgeKey(node, c)
-		next, exists := b.kids[key]
-		if !exists {
-			next = uint32(len(b.labels))
-			b.kids[key] = next
-			b.parents = append(b.parents, node)
-			b.labels = append(b.labels, c)
-			b.pats = append(b.pats, 0)
-		}
-		node = next
-		runes++
-	}
-	return node, runes
 }
 
 // trie holds the patterns of a Matcher. It is empty, being edited (builder is set) or compiled.
@@ -80,7 +50,6 @@ type trie struct {
 	builder *builder
 
 	nodes     []Node   // one extra node at the end marks the end of the last child range
-	labels    []rune   // labels[i] is the character on the edge into node i
 	outputs   []output // distinct patterns
 	rootIndex []uint32 // character page -> offset in rootPages
 	rootPages []uint32 // children of the root, by character
@@ -88,7 +57,7 @@ type trie struct {
 	wideShift uint8
 }
 
-// add adds a pattern unless it is empty or already present.
+// add adds a pattern unless it is empty or already compiled.
 func (t *trie) add(pat string) {
 	if t.builder == nil {
 		if t.contains(pat) {
@@ -96,12 +65,9 @@ func (t *trie) add(pat string) {
 		}
 		t.builder = t.thaw()
 	}
-	node, runes := t.builder.add(pat)
-	if node == 0 || t.builder.pats[node] != 0 {
-		return
+	if pat != "" {
+		t.builder.pats = append(t.builder.pats, canonical(pat))
 	}
-	t.outputs = append(t.outputs, output{text: canonical(pat), runes: runes})
-	t.builder.pats[node] = uint32(len(t.outputs))
 }
 
 // contains reports whether pat is empty or one of the compiled patterns.
@@ -109,111 +75,135 @@ func (t *trie) contains(pat string) bool {
 	if len(t.nodes) == 0 {
 		return pat == ""
 	}
-	var node uint32
+	var node, depth uint32
 	for _, c := range pat {
 		lo, hi := t.nodes[node].first, t.nodes[node+1].first
 		if node = t.child(lo, hi, c); node == 0 {
 			return false
 		}
+		depth++
 	}
-	return node == 0 || t.nodes[node].pat != 0
+	if node == 0 {
+		return true
+	}
+	hit := t.nodes[node].hit
+	return hit != 0 && t.outputs[hit-1].runes == depth // a shorter one is only a suffix of pat
 }
 
 // build compiles pending patterns, if any.
 func (t *trie) build() {
 	if t.builder == nil && len(t.nodes) == 0 {
-		t.builder = newBuilder()
+		t.builder = &builder{}
 	}
 	if t.builder != nil {
-		t.compile(t.builder)
+		t.compile(t.builder.pats)
 		t.builder = nil
 	}
 }
 
-// thaw turns the compiled automaton back into a builder so that more patterns can be added.
+// thaw starts a new builder with the compiled patterns, so that more can be added.
 func (t *trie) thaw() *builder {
-	if len(t.nodes) == 0 {
-		return newBuilder()
+	pats := make([]string, len(t.outputs))
+	for i, out := range t.outputs {
+		pats[i] = out.text
 	}
-	count := len(t.nodes) - 1
-	b := &builder{
-		kids:    make(map[uint64]uint32, count),
-		parents: make([]uint32, count),
-		labels:  t.labels,
-		pats:    make([]uint32, count),
-	}
-	for p := 0; p < count; p++ {
-		b.pats[p] = t.nodes[p].pat
-		for kid := t.nodes[p].first; kid < t.nodes[p+1].first; kid++ {
-			b.parents[kid] = uint32(p)
-			b.kids[edgeKey(uint32(p), t.labels[kid])] = kid
+	return &builder{pats: pats}
+}
+
+// sortPatterns sorts pats in place and drops duplicates. It also returns how many nodes the
+// trie of the patterns has, including the root.
+//
+// UTF-8 sorts by character, so patterns that start with the same characters end up side by
+// side, and a pattern adds one node for each character it does not share with the one before.
+func sortPatterns(pats []string) (unique []string, nodes int) {
+	sort.Strings(pats)
+	unique = pats[:0]
+	nodes = 1
+	prev := ""
+	for _, pat := range pats {
+		if pat == prev {
+			continue
 		}
+		nodes += utf8.RuneCountInString(pat[commonPrefix(prev, pat):])
+		unique = append(unique, pat)
+		prev = pat
 	}
-	return b
+	return unique, nodes
 }
 
-// siblings groups all edges by parent, each group sorted by character.
-// Group p is edges[starts[p]:starts[p+1]]; an edge is char<<32 | child.
-func (b *builder) siblings() (starts []uint32, edges []uint64) {
-	count := len(b.labels)
-	starts = make([]uint32, count+1)
-	for _, p := range b.parents[1:] {
-		starts[p+1]++
+// commonPrefix returns the length in bytes of the longest run of whole characters that both
+// a and b start with.
+func commonPrefix(a, b string) int {
+	n := 0
+	for n < len(a) && n < len(b) && a[n] == b[n] {
+		n++
 	}
-	for p := 0; p < count; p++ {
-		starts[p+1] += starts[p]
+	for n > 0 && n < len(b) && !utf8.RuneStart(b[n]) {
+		n-- // different characters can start with the same bytes
 	}
-	edges = make([]uint64, count-1)
-	cursor := append([]uint32(nil), starts...)
-	for kid := 1; kid < count; kid++ {
-		p := b.parents[kid]
-		edges[cursor[p]] = uint64(uint32(b.labels[kid]))<<32 | uint64(kid)
-		cursor[p]++
-	}
-	for p := 0; p < count; p++ {
-		sortEdges(edges[starts[p]:starts[p+1]])
-	}
-	return starts, edges
+	return n
 }
 
-func sortEdges(group []uint64) {
-	if len(group) > insertLimit {
-		sort.Slice(group, func(i, j int) bool { return group[i] < group[j] })
-		return
-	}
-	for i := 1; i < len(group); i++ {
-		for j := i; j > 0 && group[j] < group[j-1]; j-- {
-			group[j], group[j-1] = group[j-1], group[j]
-		}
-	}
-}
-
-// compile renumbers the trie in BFS order and fills in all search tables.
+// compile replaces the automaton with one for pats, which it reorders.
 // The result depends only on the set of patterns, not on the order they were added in.
-func (t *trie) compile(b *builder) {
-	starts, edges := b.siblings()
-	count := len(b.labels)
+//
+// The patterns below a node are neighbours once sorted: they are the ones that start with the
+// characters on the path to it. So the trie can be written out in BFS order directly, by
+// splitting the range of each node by the next character.
+func (t *trie) compile(pats []string) {
+	pats, count := sortPatterns(pats)
 	nodes := make([]Node, count+1)
-	labels := make([]rune, 1, count)
-	outputs := make([]output, 0, len(t.outputs))
-	order := make([]uint32, 1, count) // new id -> builder id
-	for id := 0; id < count; id++ {
-		old := order[id]
-		nodes[id].first = uint32(len(order))
-		if pat := b.pats[old]; pat != 0 {
-			outputs = append(outputs, t.outputs[pat-1])
-			nodes[id].pat = uint32(len(outputs))
+	outputs := make([]output, 0, len(pats))
+
+	// The patterns below node i are pats[ranges[i].lo:ranges[i].hi]; they share ranges[i].size bytes.
+	ranges := make([]struct{ lo, hi, size uint32 }, count)
+	ranges[0].hi = uint32(len(pats))
+	next := uint32(1) // id of the next node to create
+	for id := range ranges {
+		lo, hi, size := ranges[id].lo, ranges[id].hi, ranges[id].size
+		nodes[id].first = next
+		if lo < hi && len(pats[lo]) == int(size) { // the shortest pattern sorts first
+			outputs = append(outputs, output{text: pats[lo], runes: uint32(utf8.RuneCountInString(pats[lo]))})
+			nodes[id].hit = uint32(len(outputs)) // linkFails fills in the others
+			lo++
 		}
-		for _, e := range edges[starts[old]:starts[old+1]] {
-			order = append(order, uint32(e))
-			labels = append(labels, rune(e>>32))
+		for ; lo < hi; lo++ {
+			c, width := utf8.DecodeRuneInString(pats[lo][size:])
+			if next == nodes[id].first || nodes[next-1].char != c {
+				nodes[next].char = c
+				ranges[next].lo = lo
+				ranges[next].size = size + uint32(width)
+				next++
+			}
+			ranges[next-1].hi = lo + 1
 		}
 	}
 	nodes[count].first = uint32(count)
-	t.nodes, t.labels, t.outputs = nodes, labels, outputs
+	packTexts(outputs)
+	t.nodes, t.outputs = nodes, outputs
 	t.buildRootTable()
 	t.buildWideTable()
 	t.linkFails()
+}
+
+// packTexts copies the texts of outputs into one new string and makes outputs refer to it.
+// One string is much cheaper than one per pattern. Copying at all means that a built matcher
+// does not keep larger strings alive that its patterns were cut from.
+func packTexts(outputs []output) {
+	size := 0
+	for _, out := range outputs {
+		size += len(out.text)
+	}
+	var all strings.Builder
+	all.Grow(size)
+	for _, out := range outputs {
+		all.WriteString(out.text)
+	}
+	rest := all.String()
+	for i := range outputs {
+		n := len(outputs[i].text)
+		outputs[i].text, rest = rest[:n], rest[n:]
+	}
 }
 
 // buildRootTable makes root lookups O(1): most characters of a typical text end up there.
@@ -224,10 +214,10 @@ func (t *trie) buildRootTable() {
 	if end == 1 {
 		return // no patterns
 	}
-	t.rootIndex = make([]uint32, t.labels[end-1]>>pageBits+1)
+	t.rootIndex = make([]uint32, t.nodes[end-1].char>>pageBits+1)
 	t.rootPages = make([]uint32, pageSize, 2*pageSize)
 	for kid := uint32(1); kid < end; kid++ {
-		c := t.labels[kid]
+		c := t.nodes[kid].char
 		page := c >> pageBits
 		if t.rootIndex[page] == 0 {
 			t.rootIndex[page] = uint32(len(t.rootPages))
@@ -241,7 +231,7 @@ func (t *trie) buildRootTable() {
 // The root is skipped because it has its own table. The table stays empty if there are none.
 //
 // It is an open-addressing hash table that stores only the child: the edge it stands for is
-// checked against labels. Unlike a map it can be probed without a function call.
+// checked against the characters of the nodes. Unlike a map it can be probed without a function call.
 func (t *trie) buildWideTable() {
 	edges := 0
 	for p := 1; p < len(t.nodes)-1; p++ {
@@ -262,7 +252,7 @@ func (t *trie) buildWideTable() {
 			continue
 		}
 		for kid := first; kid < end; kid++ {
-			slot := edgeKey(uint32(p), t.labels[kid]) * hashFactor >> t.wideShift
+			slot := edgeKey(uint32(p), t.nodes[kid].char) * hashFactor >> t.wideShift
 			for t.wide[slot] != 0 {
 				slot = (slot + 1) & uint64(len(t.wide)-1)
 			}
@@ -271,21 +261,22 @@ func (t *trie) buildWideTable() {
 	}
 }
 
-// linkFails relies on BFS order: a fail target is shallower, hence already linked.
+// linkFails fills in the fail links, and the patterns that end at a node as a suffix.
+// It relies on BFS order: a fail target is shallower, hence already linked.
 func (t *trie) linkFails() {
 	nodes := t.nodes
 	for p := 0; p < len(nodes)-1; p++ {
 		for kid := nodes[p].first; kid < nodes[p+1].first; kid++ {
 			var fail uint32
 			if p != 0 {
-				fail = t.step(nodes[p].fail, t.labels[kid])
+				fail = t.step(nodes[p].fail, nodes[kid].char)
 			}
-			nodes[kid].fail = fail
-			if nodes[kid].pat != 0 {
-				nodes[kid].hit = kid
+			if own := nodes[kid].hit; own != 0 {
+				t.outputs[own-1].next = nodes[fail].hit
 			} else {
 				nodes[kid].hit = nodes[fail].hit
 			}
+			nodes[kid].fail = fail
 		}
 	}
 }
@@ -305,6 +296,12 @@ func (t *trie) step(state uint32, c rune) uint32 {
 		}
 		state = t.nodes[state].fail
 	}
+	return t.rootChild(c)
+}
+
+// rootChild is step for the root, where most characters of a typical text are read. The search
+// loops call it directly because the compiler can inline it, unlike step or a wrapper of both.
+func (t *trie) rootChild(c rune) uint32 {
 	page := uint32(c) >> pageBits
 	if page >= uint32(len(t.rootIndex)) {
 		return 0
@@ -319,14 +316,14 @@ func (t *trie) step(state uint32, c rune) uint32 {
 func (t *trie) child(lo, hi uint32, c rune) uint32 {
 	for hi-lo > linearLimit {
 		mid := (lo + hi) / 2
-		if t.labels[mid] <= c {
+		if t.nodes[mid].char <= c {
 			lo = mid
 		} else {
 			hi = mid
 		}
 	}
 	for ; lo < hi; lo++ {
-		if t.labels[lo] == c {
+		if t.nodes[lo].char == c {
 			return lo
 		}
 	}
@@ -338,7 +335,7 @@ func (t *trie) wideChild(state, lo, hi uint32, c rune) uint32 {
 	slot := edgeKey(state, c) * hashFactor >> t.wideShift
 	for {
 		kid := t.wide[slot]
-		if kid == 0 || (kid-lo < hi-lo && t.labels[kid] == c) {
+		if kid == 0 || (kid-lo < hi-lo && t.nodes[kid].char == c) {
 			return kid
 		}
 		slot = (slot + 1) & uint64(len(t.wide)-1)
@@ -346,10 +343,9 @@ func (t *trie) wideChild(state, lo, hi uint32, c rune) uint32 {
 }
 
 // canonical returns pat as it reads after decoding: every invalid byte becomes U+FFFD.
-// It always copies, so a matcher never keeps a larger string alive that pat was cut from.
 func canonical(pat string) string {
 	if utf8.ValidString(pat) {
-		return strings.Clone(pat)
+		return pat
 	}
 	return string([]rune(pat))
 }
