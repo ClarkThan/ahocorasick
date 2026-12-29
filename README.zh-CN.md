@@ -131,6 +131,32 @@ fmt.Println(mask(m, "加微信号领免费VIP，不是Spam"))
 // ****领*****，不是****
 ```
 
+### 去重和给词分类
+
+`Walk` 和 `Search` 会报告每一处匹配。如果每个词只想列一次，或者想给词附带分类等数据，用 `match.Pattern` 作 map 的键即可：
+
+```go
+categories := map[string]string{"加微信": "ad", "贷款": "ad", "idiot": "insult"}
+
+m := ahocorasick.NewMatcher()
+for word := range categories {
+    m.AddPattern(word)
+}
+m.Build()
+
+seen := map[string]bool{}
+found := map[string][]string{}
+m.Walk("加微信办贷款，快加微信，idiot", func(match ahocorasick.Match) bool {
+    word := match.Pattern
+    if !seen[word] {
+        seen[word] = true
+        found[categories[word]] = append(found[categories[word]], word)
+    }
+    return true
+})
+fmt.Println(found) // map[ad:[加微信 贷款] insult:[idiot]]
+```
+
 ## 接口
 
 ### 使用流程

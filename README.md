@@ -129,6 +129,32 @@ fmt.Println(mask(m, "加微信号领免费VIP，不是Spam"))
 // ****领*****，不是****
 ```
 
+### Unique Words and Categories
+
+`Walk` and `Search` report every occurrence. To list each word once, or to attach data such as a category, use `match.Pattern` as a map key:
+
+```go
+categories := map[string]string{"加微信": "ad", "贷款": "ad", "idiot": "insult"}
+
+m := ahocorasick.NewMatcher()
+for word := range categories {
+    m.AddPattern(word)
+}
+m.Build()
+
+seen := map[string]bool{}
+found := map[string][]string{}
+m.Walk("加微信办贷款，快加微信，idiot", func(match ahocorasick.Match) bool {
+    word := match.Pattern
+    if !seen[word] {
+        seen[word] = true
+        found[categories[word]] = append(found[categories[word]], word)
+    }
+    return true
+})
+fmt.Println(found) // map[ad:[加微信 贷款] insult:[idiot]]
+```
+
 ## API
 
 ### Lifecycle
